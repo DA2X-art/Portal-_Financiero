@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizonte — La actualidad financiera, sin ruido</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="librerias/bootstrap.min.css">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Librerías -->
+  <script src="librerias/jquery.min.js"></script>
+  <script src="librerias/bootstrap.bundle.min.js"></script>
+  <!-- JavaScript propio -->
+  <script src="js/main.js" defer></script>
+  <script src="js/noticias.js" defer></script>
+  <script src="js/mercados.js" defer></script>
+</head>
+<body>
+  <!-- Cabecera compartida -->
+  <header id="site-header"></header>
+  <!-- Banner de mercados -->
+  <section id="mercados" aria-label="Indicadores financieros">
+  </section>
+  <main class="container py-4">
+    <!-- Noticias destacadas -->
+    <section id="portada" class="mb-5">
+      <h1>En portada</h1>
+      <div class="row g-4">
+        <div id="noticia-principal" class="col-12 col-lg-7">
+        </div>
+        <div id="noticias-secundarias" class="col-12 col-lg-5">
+        </div>
+      </div>
+    </section>
+    <!-- Últimas noticias -->
+    <section id="ultimas-noticias">
+      <h2>Últimas noticias</h2>
+      <div id="noticias-grid" class="row g-4">
+      </div>
+      <div id="scroll-sentinel"></div>
+    </section>
+  </main>
+  <!-- Footer compartido -->
+  <footer id="site-footer"></footer>
+</body>
+</html>
