@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Noticias | Horizonte</title>
+    <meta name="description" content="Explora las noticias de Horizonte por categoría o mediante el buscador." />
 
     <link rel="icon" href="assets/favicon.svg" />
 
@@ -13,6 +14,8 @@
 
     <!-- Estilos personalizados -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tarjetas.css" />
+    <link rel="stylesheet" href="css/listado.css" />
 
     <!-- Librerías -->
     <script src="librerias/jquery.min.js" defer></script>
@@ -20,10 +23,22 @@
 
     <!-- JavaScript propio -->
     <script src="js/main.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
+    <script src="js/para-ti.js" defer></script>
     <script src="js/noticias.js" defer></script>
+    <script>
+      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
+        document.documentElement.classList.add('modo-oscuro');
+      }
+  </script>
   </head>
 
   <body>
+    <a class="visually-hidden-focusable" href="#listado-noticias">
+      Saltar al contenido principal
+    </a>
+
     <!-- Cabecera -->
     <header id="site-header">
       <div class="cabecera-superior">
@@ -52,6 +67,7 @@
               name="q"
               placeholder="Buscar noticias..."
               aria-label="Buscar noticias"
+              aria-controls="resultados-busqueda"
               autocomplete="off"
               required
             />
@@ -129,12 +145,16 @@
       </nav>
     </header>
 
-    <main id="listado-noticias" class="container py-4">
+    <main id="listado-noticias" class="container py-4" tabindex="-1">
+      <noscript>
+        <p>Activa JavaScript para consultar las noticias y utilizar Horizonte.</p>
+      </noscript>
+
       <!-- Ruta de navegación -->
       <nav class="ruta-noticia" aria-label="Ruta de navegación">
         <a href="index.html">Inicio</a>
-        <span>/</span>
-        <span id="listado-ruta"></span>
+        <span aria-hidden="true">/</span>
+        <span id="listado-ruta" aria-current="page"></span>
       </nav>
 
       <!-- Información de la categoría -->
@@ -160,7 +180,7 @@
       </div>
 
       <!-- Mensajes -->
-      <p id="mensaje-listado"></p>
+      <p id="mensaje-listado" aria-live="polite"></p>
 
       <!-- Tarjetas de noticias -->
       <div id="noticias-grid" class="row g-4"></div>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Para ti | Horizonte</title>
+    <meta name="description" content="Personaliza tu lectura en Horizonte seleccionando tus categorías de interés." />
+
+    <link rel="icon" href="assets/favicon.svg" />
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="librerias/bootstrap.min.css" />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tarjetas.css" />
+    <link rel="stylesheet" href="css/para-ti.css" />
+
+    <!-- Librerías -->
+    <script src="librerias/jquery.min.js" defer></script>
+    <script src="librerias/bootstrap.bundle.min.js" defer></script>
+
+    <!-- JavaScript propio -->
+    <script src="js/main.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
+    <script src="js/para-ti.js" defer></script>
+    <script src="js/noticias.js" defer></script>
+    <script>
+      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
+        document.documentElement.classList.add('modo-oscuro');
+      }
+  </script>
+  </head>
+
+  <body>
+    <a class="visually-hidden-focusable" href="#pagina-para-ti">
+      Saltar al contenido principal
+    </a>
+
+    <!-- Cabecera -->
+    <header id="site-header">
+      <div class="cabecera-superior">
+        <div class="container cabecera-contenido">
+          <!-- Logotipo -->
+          <a href="index.html" class="marca">
+            <span class="monograma">H</span>
+
+            <div>
+              <span class="marca-nombre">Horizonte</span>
+              <span class="marca-eslogan">
+                La actualidad financiera, sin ruido
+              </span>
+            </div>
+          </a>
+
+          <!-- Buscador -->
+          <form
+            class="buscador"
+            action="listado.html"
+            method="get"
+            role="search"
+          >
+            <input
+              type="search"
+              name="q"
+              placeholder="Buscar noticias..."
+              aria-label="Buscar noticias"
+              aria-controls="resultados-busqueda"
+              autocomplete="off"
+              required
+            />
+
+            <button type="submit" aria-label="Buscar">
+              <img src="assets/icons/buscar.svg" alt="" />
+            </button>
+
+            <!-- Resultados instantáneos -->
+            <div id="resultados-busqueda" hidden></div>
+          </form>
+
+          <!-- Favoritos -->
+          <a
+            href="favoritos.html"
+            class="boton-icono acceso-favoritos"
+            aria-label="Noticias guardadas"
+          >
+            <img src="assets/icons/favorito.svg" alt="" />
+
+            <span id="contador-favoritos" hidden>0</span>
+          </a>
+
+          <!-- Modo oscuro -->
+          <button
+            id="boton-tema"
+            class="boton-icono"
+            type="button"
+            aria-label="Activar modo oscuro"
+          >
+            <img id="icono-luna" src="assets/icons/luna.svg" alt="" />
+
+            <img id="icono-sol" src="assets/icons/sol.svg" alt="" hidden />
+          </button>
+
+          <!-- Menú móvil -->
+          <button
+            id="boton-menu"
+            class="boton-icono d-lg-none"
+            type="button"
+            aria-label="Abrir menú"
+            aria-controls="menu-principal"
+            aria-expanded="false"
+          >
+            <img src="assets/icons/menu.svg" alt="" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú de navegación -->
+      <nav
+        class="navegacion"
+        id="menu-principal"
+        aria-label="Navegación principal"
+      >
+        <div class="container navegacion-contenido">
+          <ul class="menu-categorias">
+            <li>
+              <a href="index.html">Inicio</a>
+            </li>
+            <li><a href="listado.html?categoria=mercados">Mercados</a></li>
+            <li><a href="listado.html?categoria=economia">Economía</a></li>
+            <li>
+              <a href="listado.html?categoria=geopolitica">Geopolítica</a>
+            </li>
+            <li>
+              <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
+            </li>
+            <li><a href="listado.html?categoria=startups">Startups</a></li>
+            <li>
+              <a href="para-ti.html" class="activo" aria-current="page">
+                Para ti
+              </a>
+            </li>
+          </ul>
+
+          <span id="fecha-actual"></span>
+        </div>
+      </nav>
+    </header>
+
+    <main id="pagina-para-ti" class="container py-4" tabindex="-1">
+      <noscript>
+        <p>Activa JavaScript para consultar las noticias y utilizar Horizonte.</p>
+      </noscript>
+
+      <!-- Ruta de navegación -->
+      <nav class="ruta-noticia" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Para ti</span>
+      </nav>
+
+      <!-- Cabecera -->
+      <div class="listado-cabecera">
+        <h1>Para ti</h1>
+
+        <p class="para-ti-descripcion">
+          Descubre las noticias que más te interesan.
+        </p>
+      </div>
+
+      <p id="mensaje-para-ti" aria-live="polite"></p>
+
+      <!-- Selección de intereses -->
+      <section id="panel-intereses" hidden>
+        <h2>Personaliza tu lectura</h2>
+
+        <p>Selecciona las categorías que quieres seguir.</p>
+
+        <form id="formulario-intereses">
+          <div id="intereses-grid" class="row g-3"></div>
+
+          <p id="error-intereses" aria-live="polite"></p>
+
+          <div class="intereses-acciones">
+            <button type="submit" class="boton-principal">
+              Guardar preferencias
+            </button>
+
+            <button id="cancelar-intereses" type="button" hidden>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Noticias personalizadas -->
+      <section id="para-ti-resultados" hidden>
+        <div class="para-ti-controles">
+          <div>
+            <h2>Tus intereses</h2>
+            <div id="intereses-seleccionados"></div>
+          </div>
+
+          <button id="editar-intereses" type="button">Editar intereses</button>
+        </div>
+
+        <h2>Noticias para ti</h2>
+
+        <p id="para-ti-contador" aria-live="polite"></p>
+
+        <div id="noticias-grid" class="row g-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="site-footer">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Identidad de Horizonte -->
+          <div class="col-12 col-md-5">
+            <a href="index.html">
+              <img
+                src="assets/logo.svg"
+                class="footer-logo"
+                alt="Horizonte. La actualidad financiera, sin ruido"
+              />
+            </a>
+
+            <p class="footer-descripcion">
+              Información económica clara, concisa y accesible.
+            </p>
+          </div>
+
+          <!-- Secciones -->
+          <div class="col-12 col-md-4">
+            <h2 class="footer-titulo">Secciones</h2>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <a href="listado.html?categoria=mercados">Mercados</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=economia">Economía</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=geopolitica">Geopolítica</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=startups">Startups</a>
+              </div>
+
+              <div class="col-6">
+                <a href="para-ti.html">Para ti</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principios -->
+          <div class="col-12 col-md-3">
+            <h2 class="footer-titulo">Principios</h2>
+
+            <ul class="footer-principios">
+              <li>Sin publicidad</li>
+              <li>Fuentes originales citadas</li>
+              <li>Lectura clara y accesible</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Parte inferior -->
+        <div class="footer-inferior">
+          <span>© 2026 Horizonte</span>
+
+          <span>Proyecto académico · Ingeniería Web I</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

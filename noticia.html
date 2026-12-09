@@ -4,15 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Horizonte — La actualidad financiera, sin ruido</title>
+    <title>Noticia | Horizonte</title>
+    <meta name="description" content="Consulta una noticia de Horizonte, su resumen, contexto y fuentes originales." />
 
-    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="icon" href="assets/favicon.svg" >
 
     <!-- Bootstrap -->
-    <link rel="stylesheet" href="librerias/bootstrap.min.css" />
+    <link rel="stylesheet" href="librerias/bootstrap.min.css" >
 
     <!-- Estilos personalizados -->
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css" >
+    <link rel="stylesheet" href="css/tarjetas.css" >
+    <link rel="stylesheet" href="css/noticia.css" >
 
     <!-- Librerías -->
     <script src="librerias/jquery.min.js" defer></script>
@@ -20,10 +23,22 @@
 
     <!-- JavaScript propio -->
     <script src="js/main.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
+    <script src="js/para-ti.js" defer></script>
     <script src="js/noticias.js" defer></script>
+    <script>
+      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
+        document.documentElement.classList.add('modo-oscuro');
+      }
+  </script>
   </head>
 
   <body>
+    <a class="visually-hidden-focusable" href="#contenido-principal">
+      Saltar al contenido principal
+    </a>
+
     <!-- Cabecera -->
     <header id="site-header">
       <div class="cabecera-superior">
@@ -52,6 +67,7 @@
               name="q"
               placeholder="Buscar noticias..."
               aria-label="Buscar noticias"
+              aria-controls="resultados-busqueda"
               autocomplete="off"
               required
             />
@@ -127,26 +143,30 @@
       </nav>
     </header>
 
-    <main class="container py-4">
+    <main class="container py-4" id="contenido-principal" tabindex="-1">
+      <noscript>
+        <p>Activa JavaScript para consultar las noticias y utilizar Horizonte.</p>
+      </noscript>
+
       <!-- Mensaje de error -->
-      <p id="error-noticia"></p>
+      <p id="error-noticia" aria-live="polite"></p>
 
       <!-- Noticia individual -->
       <article id="noticia-detalle" hidden>
         <!-- Ruta de navegación -->
         <nav class="ruta-noticia" aria-label="Ruta de navegación">
           <a href="index.html">Inicio</a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <a id="articulo-categoria-enlace"></a>
-          <span>/</span>
-          <span>Noticia</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Noticia</span>
         </nav>
 
         <!-- Cabecera de la noticia -->
         <div class="articulo-cabecera">
           <span id="articulo-categoria"></span>
 
-          <h1 id="articulo-titulo"></h1>
+          <h1 id="articulo-titulo">Noticia</h1>
 
           <p id="articulo-subtitulo"></p>
 
@@ -163,7 +183,12 @@
           <!-- Contenido principal -->
           <div class="articulo-cuerpo">
             <figure>
-              <img id="articulo-imagen" alt="" />
+              <!-- Imagen transparente inicial; JavaScript carga la fotografía real. -->
+              <img
+                id="articulo-imagen"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt=""
+              />
               <figcaption id="articulo-credito"></figcaption>
             </figure>
 

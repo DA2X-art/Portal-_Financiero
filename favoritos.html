@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Noticias | Horizonte</title>
+    <title>Mis favoritos | Horizonte</title>
+    <meta name="description" content="Consulta y organiza las noticias que has guardado en Horizonte." />
 
     <link rel="icon" href="assets/favicon.svg" />
 
@@ -13,6 +14,8 @@
 
     <!-- Estilos personalizados -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tarjetas.css" />
+    <link rel="stylesheet" href="css/favoritos.css" />
 
     <!-- Librerías -->
     <script src="librerias/jquery.min.js" defer></script>
@@ -20,10 +23,23 @@
 
     <!-- JavaScript propio -->
     <script src="js/main.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
+    <script src="js/para-ti.js" defer></script>
     <script src="js/noticias.js" defer></script>
+    <!-- Recuperar el tema antes de mostrar la página -->
+    <script>
+      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
+        document.documentElement.classList.add('modo-oscuro');
+      }
+  </script>
   </head>
 
   <body>
+    <a class="visually-hidden-focusable" href="#pagina-favoritos">
+      Saltar al contenido principal
+    </a>
+
     <!-- Cabecera -->
     <header id="site-header">
       <div class="cabecera-superior">
@@ -52,6 +68,7 @@
               name="q"
               placeholder="Buscar noticias..."
               aria-label="Buscar noticias"
+              aria-controls="resultados-busqueda"
               autocomplete="off"
               required
             />
@@ -68,6 +85,7 @@
           <a
             href="favoritos.html"
             class="boton-icono acceso-favoritos"
+            aria-current="page"
             aria-label="Noticias guardadas"
           >
             <img src="assets/icons/favorito.svg" alt="" />
@@ -129,60 +147,45 @@
       </nav>
     </header>
 
-    
-<main id="pagina-favoritos" class="container py-4">
+    <main id="pagina-favoritos" class="container py-4" tabindex="-1">
+      <noscript>
+        <p>Activa JavaScript para consultar las noticias y utilizar Horizonte.</p>
+      </noscript>
 
-  <!-- Ruta de navegación -->
-  <nav class="ruta-noticia" aria-label="Ruta de navegación">
-    <a href="index.html">Inicio</a>
-    <span>/</span>
-    <span>Mis favoritos</span>
-  </nav>
-
-  <!-- Cabecera -->
-  <div class="listado-cabecera">
-
-    <h1>Mis favoritos</h1>
-
-    <p class="favoritos-descripcion">
-      Consulta las noticias que has guardado para leer más adelante.
-    </p>
-
-  </div>
-
-  <!-- Controles -->
-  <div class="listado-controles">
-
-    <span id="favoritos-contador" aria-live="polite"></span>
-
-    <div class="favoritos-controles">
-
-      <label for="favoritos-filtro">Categoría:</label>
-
-      <select id="favoritos-filtro">
-        <option value="todas">Todas las categorías</option>
-      </select>
-
-      <button id="vaciar-favoritos" type="button">
-        Eliminar todos
-      </button>
-
-    </div>
-
-  </div>
-
-  <!-- Mensajes -->
-  <p id="mensaje-favoritos"></p>
-
-  <a id="explorar-noticias" href="index.html" hidden>
-    Explorar noticias
-  </a>
-
-  <!-- Noticias guardadas -->
-  <div id="noticias-grid" class="row g-3"></div>
-
-</main>
-
+      <!-- Ruta de navegación -->
+      <nav class="ruta-noticia" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mis favoritos</span>
+      </nav>
+      <!-- Cabecera -->
+      <div class="listado-cabecera">
+        <h1>Mis favoritos</h1>
+        <p class="favoritos-descripcion">
+          Consulta las noticias que has guardado para leer más adelante.
+        </p>
+      </div>
+      <!-- Controles -->
+      <div class="listado-controles">
+        <span id="favoritos-contador" aria-live="polite"></span>
+        <div class="favoritos-controles">
+          <label for="favoritos-filtro">Categoría:</label>
+          <select id="favoritos-filtro">
+            <option value="todas">Todas las categorías</option>
+          </select>
+          <button id="vaciar-favoritos" type="button">
+            Eliminar todos
+          </button>
+        </div>
+      </div>
+      <!-- Mensajes -->
+      <p id="mensaje-favoritos" aria-live="polite"></p>
+      <a id="explorar-noticias" href="index.html" hidden>
+        Explorar noticias
+      </a>
+      <!-- Noticias guardadas -->
+      <div id="noticias-grid" class="row g-3"></div>
+    </main>
 
     <!-- Footer -->
     <footer id="site-footer">

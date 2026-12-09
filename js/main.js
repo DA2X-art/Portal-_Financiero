@@ -1,106 +1,72 @@
+// main.js: comportamiento común a todas las páginas (fecha, menú, cabecera y tema).
+// Va dentro de ready para asegurar que el HTML ya existe antes de buscar los IDs.
 
-// 1. Mostrar la fecha actual
+$(document).ready(function () {
+  // 1. Fecha actual en la cabecera (#fecha-actual)
+  const hoy = new Date();
+  const formatoFecha = {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  };
+  $('#fecha-actual').text(hoy.toLocaleDateString('es-ES', formatoFecha));
 
-const fecha = new Date();
+  // 2. Menú responsive: abre/cierra el menú y avisa a los lectores de pantalla
+  $('#boton-menu').on('click', function () {
+    const menu = $('#menu-principal');
+    menu.toggleClass('menu-abierto');
 
-document.getElementById("fecha-actual").textContent =
-    fecha.toLocaleDateString("es-ES", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-
-// 2. Menú responsive
-
-const botonMenu = document.getElementById("boton-menu");
-const menu = document.getElementById("menu-principal");
-
-botonMenu.addEventListener("click", function () {
-
-    menu.classList.toggle("menu-abierto");
-
-    if (menu.classList.contains("menu-abierto")) {
-        botonMenu.setAttribute("aria-expanded", "true");
-        botonMenu.setAttribute("aria-label", "Cerrar menú");
+    if (menu.hasClass('menu-abierto')) {
+      $(this).attr('aria-expanded', 'true');
+      $(this).attr('aria-label', 'Cerrar menú');
     } else {
-        botonMenu.setAttribute("aria-expanded", "false");
-        botonMenu.setAttribute("aria-label", "Abrir menú");
+      $(this).attr('aria-expanded', 'false');
+      $(this).attr('aria-label', 'Abrir menú');
+    }
+  });
+
+  // 3. Cabecera compacta al hacer scroll
+  // Se usan dos límites distintos (120 y 40) para que no parpadee al estar cerca del borde
+  $(window).on('scroll', function () {
+    const posicion = $(window).scrollTop();
+
+    if (posicion > 120) {
+      $('#site-header').addClass('cabecera-compacta');
     }
 
-});
-
-
-// 3. Reducir la cabecera al hacer scroll
-
-const cabecera = document.getElementById("site-header");
-
-window.addEventListener("scroll", function () {
-
-    if (window.scrollY > 120) {
-        cabecera.classList.add("cabecera-compacta");
+    if (posicion < 40) {
+      $('#site-header').removeClass('cabecera-compacta');
     }
+  });
 
-    if (window.scrollY < 40) {
-        cabecera.classList.remove("cabecera-compacta");
-    }
-
-});
-
-
-// 4. Modo claro y oscuro
-
-const botonTema = document.getElementById("boton-tema");
-const iconoLuna = document.getElementById("icono-luna");
-const iconoSol = document.getElementById("icono-sol");
-
-function aplicarTema(tema) {
-
-    if (tema === "oscuro") {
-
-        document.body.classList.add("modo-oscuro");
-
-        iconoLuna.hidden = true;
-        iconoSol.hidden = false;
-
-        botonTema.setAttribute("aria-label", "Activar modo claro");
-
+  // 4. Aplicar el tema
+  function aplicarTema(tema) {
+    if (tema === 'oscuro') {
+      $('html').addClass('modo-oscuro');
+      $('#icono-luna').prop('hidden', true);
+      $('#icono-sol').prop('hidden', false);
+      $('#boton-tema').attr('aria-label', 'Activar modo claro');
     } else {
-
-        document.body.classList.remove("modo-oscuro");
-
-        iconoLuna.hidden = false;
-        iconoSol.hidden = true;
-
-        botonTema.setAttribute("aria-label", "Activar modo oscuro");
-
+      $('html').removeClass('modo-oscuro');
+      $('#icono-luna').prop('hidden', false);
+      $('#icono-sol').prop('hidden', true);
+      $('#boton-tema').attr('aria-label', 'Activar modo oscuro');
     }
+  }
 
-}
+  // 5. Recuperar el tema guardado
+  const temaGuardado = localStorage.getItem('horizonte_tema');
+  aplicarTema(temaGuardado);
 
-
-// 5. Recuperar el tema guardado
-
-const temaGuardado = localStorage.getItem("horizonte_tema");
-
-aplicarTema(temaGuardado);
-
-
-// 6. Cambiar y guardar el tema
-
-botonTema.addEventListener("click", function () {
-
-    if (document.body.classList.contains("modo-oscuro")) {
-
-        aplicarTema("claro");
-        localStorage.setItem("horizonte_tema", "claro");
-
+  // 6. Cambiar de tema
+  $('#boton-tema').on('click', function () {
+    if ($('html').hasClass('modo-oscuro')) {
+      aplicarTema('claro');
+      localStorage.setItem('horizonte_tema', 'claro');
     } else {
-
-        aplicarTema("oscuro");
-        localStorage.setItem("horizonte_tema", "oscuro");
-
+      aplicarTema('oscuro');
+      localStorage.setItem('horizonte_tema', 'oscuro');
     }
-
+  });
 });

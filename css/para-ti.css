@@ -1,0 +1,143 @@
+/* Panel de intereses */
+.para-ti-descripcion {
+  color: var(--color-secundario);
+  font-size: 17px;
+}
+#panel-intereses {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 28px;
+}
+#panel-intereses h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+#panel-intereses p {
+  color: var(--color-secundario);
+}
+
+/* Tarjetas de intereses */
+.tarjeta-interes {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 20px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tarjeta-interes:hover,
+#editar-intereses:hover,
+#cancelar-intereses:hover {
+  border-color: var(--color-acento);
+}
+.tarjeta-interes input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--color-acento);
+}
+.interes-nombre {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.interes-descripcion {
+  display: block;
+  font-size: 14px;
+  color: var(--color-secundario);
+}
+
+/* Botones */
+.intereses-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.boton-principal {
+  background-color: #176b65;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.boton-principal:hover {
+  background-color: #11534e;
+}
+#editar-intereses,
+#cancelar-intereses {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* Intereses seleccionados */
+.para-ti-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--color-borde);
+  padding: 20px 0;
+  margin-bottom: 32px;
+}
+.para-ti-controles h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+#intereses-seleccionados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.etiqueta-interes {
+  background-color: var(--color-superficie);
+  color: var(--color-acento);
+  border: 1px solid var(--color-borde);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Contador y mensajes */
+#para-ti-contador {
+  font-size: 14px;
+  color: var(--color-secundario);
+  margin-bottom: 24px;
+}
+#panel-intereses #error-intereses,
+#mensaje-para-ti {
+  color: var(--color-negativo);
+  margin-top: 12px;
+}
+#error-intereses:empty,
+#mensaje-para-ti:empty {
+  display: none;
+}
+
+/* Móvil */
+@media (max-width: 575px) {
+  #panel-intereses {
+    padding: 18px;
+  }
+  .para-ti-controles {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .intereses-acciones button {
+    width: 100%;
+  }
+}

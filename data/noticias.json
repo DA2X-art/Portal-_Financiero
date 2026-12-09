@@ -13,6 +13,8 @@
     "contenido": [
       "Eurostat publicó el 5 de diciembre de 2025 una nueva estimación del producto interior bruto (PIB) correspondiente al tercer trimestre. La economía de la eurozona creció un 0,3 % frente al trimestre anterior, mientras que el conjunto de la Unión Europea avanzó un 0,4 %.",
       "La evolución de los componentes del PIB muestra que el consumo de los hogares aumentó un 0,2 % en ambas zonas. El gasto de las administraciones públicas también creció, un 0,7 %, y la inversión en activos fijos avanzó un 0,9 % en la eurozona.",
+      "El crecimiento trimestral permite comparar la producción de bienes y servicios con la del trimestre inmediatamente anterior. Una tasa positiva indica que la actividad ha aumentado, aunque no significa que todos los países o sectores hayan crecido al mismo ritmo. La eurozona y la Unión Europea tampoco son exactamente el mismo conjunto de economías, por lo que sus resultados agregados pueden diferir.",
+      "La composición del crecimiento es importante para entender su alcance. El consumo recoge el gasto de los hogares, mientras que la inversión incluye recursos destinados a ampliar o renovar la capacidad productiva. El gasto público constituye otro componente de la demanda. Examinar estas partidas por separado permite interpretar mejor la cifra general, sin confundir el crecimiento de la producción con una mejora automática de la renta de cada familia.",
       "El informe incorporó asimismo los datos de empleo. En la eurozona, el número de personas ocupadas aumentó un 0,2 % respecto al trimestre anterior.",
       "Estas cifras permiten distinguir entre el crecimiento de la actividad económica y la evolución del mercado laboral. Son estimaciones correspondientes a aquella publicación y pueden experimentar revisiones estadísticas posteriores."
     ],
@@ -53,6 +55,8 @@
     "contenido": [
       "La Comisión Europea anunció el 5 de diciembre de 2025 una multa de 120 millones de euros a X por incumplir obligaciones de transparencia establecidas en la Ley de Servicios Digitales, conocida como DSA.",
       "Una de las cuestiones señaladas por la Comisión fue el uso de la insignia azul. Según el organismo, el diseño podía llevar a los usuarios a interpretar que la identidad de una cuenta había sido comprobada cuando no necesariamente era así.",
+      "La transparencia publicitaria tiene una función distinta de la moderación de contenidos. Un registro de anuncios permite conocer qué comunicaciones comerciales aparecen en una plataforma y facilita su examen por parte de investigadores y autoridades. La identificación de estas comunicaciones es especialmente relevante en servicios donde conviven publicaciones personales, información periodística y publicidad contratada.",
+      "Desde la perspectiva empresarial, la regulación digital obliga a considerar el diseño de los servicios junto con sus objetivos comerciales. Una interfaz puede modificar la forma en que el público interpreta la información disponible. Por ejemplo, cuando una señal visual distingue ciertas cuentas, debe quedar claro qué representa. El expediente pone de relieve esa relación entre las decisiones de producto y las obligaciones de información al usuario.",
       "La sanción también abordó las deficiencias del registro de publicidad y las dificultades para que los investigadores accedieran a datos públicos de la plataforma. Estas obligaciones buscan facilitar la supervisión de los servicios digitales y aumentar la información disponible sobre su funcionamiento.",
       "El caso refleja la importancia de la regulación para las grandes plataformas tecnológicas que operan en Europa. La decisión sanciona incumplimientos concretos de transparencia, no la mera existencia de un sistema de suscripción."
     ],
@@ -93,6 +97,8 @@
     "contenido": [
       "La Oficina de Análisis Económico de Estados Unidos (BEA) publicó el 5 de diciembre de 2025 su informe sobre ingresos y gastos personales de septiembre. La estimación situó la inflación interanual del índice PCE en el 2,8 %.",
       "Respecto al mes anterior, el índice de precios aumentó un 0,3 %. Al excluir los alimentos y la energía, cuya evolución puede ser especialmente variable, el incremento mensual fue del 0,2 % y la tasa interanual también quedó en el 2,8 %.",
+      "El índice PCE mide la evolución del coste de los bienes y servicios consumidos por los hogares. Su lectura interanual compara el nivel de precios con el del mismo mes del año anterior, mientras que la mensual observa un intervalo mucho más corto. Es posible que ambas tasas evolucionen en direcciones distintas debido a los precios registrados en los periodos de referencia.",
+      "La distinción entre gasto nominal y gasto real también es relevante. El primero recoge los importes monetarios pagados por los consumidores, mientras que el segundo tiene en cuenta la evolución de los precios. Un aumento del dinero destinado al consumo no implica necesariamente que las familias hayan adquirido una cantidad mayor de productos o servicios. Por ello, ingresos, gasto e inflación deben analizarse conjuntamente.",
       "El informe señaló además que los ingresos personales crecieron un 0,4 % y que el gasto de consumo aumentó un 0,3 % en términos nominales. El incremento del gasto se concentró principalmente en los servicios.",
       "El PCE permite seguir la evolución de los precios del consumo en Estados Unidos. Los datos de esta noticia corresponden al informe original, que fue sustituido posteriormente por nuevas estimaciones."
     ],
@@ -133,6 +139,8 @@
     "contenido": [
       "El índice S&P 500 terminó la sesión del viernes 5 de diciembre de 2025 en 6.870,40 puntos, según la serie histórica disponible en FRED. El cierre anterior, registrado el jueves, había sido de 6.857,12 puntos, lo que supone un avance diario aproximado del 0,19 %.",
       "El balance de la semana también fue positivo. El viernes 28 de noviembre el índice había cerrado en 6.849,09 puntos, de modo que la subida semanal fue cercana al 0,31 %. Durante la semana hubo movimientos en ambas direcciones.",
+      "Para calcular una variación porcentual se compara la diferencia entre dos valores con el valor inicial. En una sesión bursátil, el cierre anterior suele servir como referencia, mientras que un balance semanal utiliza el cierre de la semana precedente. Los puntos de un índice y su variación porcentual expresan información relacionada, pero no son medidas equivalentes.",
+      "La composición del indicador también condiciona su interpretación. Las empresas incluidas no tienen necesariamente el mismo peso, de modo que la evolución de las de mayor capitalización puede influir más sobre el resultado agregado. Una subida moderada del S&P 500 puede coexistir con descensos en algunas compañías y avances más pronunciados en otras. El dato de cierre no permite conocer por separado esas trayectorias.",
       "El S&P 500 reúne empresas de gran capitalización de distintos sectores estadounidenses. Su evolución ofrece una referencia amplia del comportamiento de la bolsa, aunque no describe los resultados de todas las compañías.",
       "Las cifras recogidas aquí son valores históricos de cierre y no cotizaciones en directo. Además, esta serie mide el nivel del índice de precios sin incorporar los dividendos."
     ],
@@ -174,6 +182,8 @@
     "contenido": [
       "El Nasdaq 100 cerró el 5 de diciembre de 2025 en 25.692,05 puntos, frente a los 25.581,70 registrados el jueves. La diferencia equivale a una subida aproximada del 0,43 % durante la última sesión de la semana.",
       "En comparación con el cierre del viernes anterior, situado en 25.434,89 puntos, el índice acumuló un avance cercano al 1,01 %. El recorrido semanal no fue uniforme: el lunes comenzó por debajo del cierre previo y el jueves también registró un descenso respecto al miércoles.",
+      "La diferencia entre el Nasdaq 100 y el Nasdaq Composite resulta importante cuando se comparan titulares financieros. Ambos están relacionados con valores negociados en Nasdaq, pero sus criterios de inclusión y el número de componentes son distintos. Por eso, una variación publicada para uno no debe utilizarse como si correspondiera automáticamente al otro.",
+      "Los índices también permiten distinguir entre el comportamiento de una sesión y una tendencia más prolongada. El avance semanal puede incluir jornadas negativas, del mismo modo que una subida diaria no confirma por sí sola una tendencia duradera. Para interpretar el movimiento resulta útil observar el periodo exacto de comparación y recordar que un resultado agregado no refleja de manera uniforme a todas las compañías representadas.",
       "Este índice reúne un centenar de grandes valores no financieros negociados en Nasdaq. Su composición es diferente de la de otros índices estadounidenses, por lo que sus variaciones no tienen por qué coincidir con las del S&P 500.",
       "Los datos de FRED corresponden al cierre de cada sesión. La información permite comparar el comportamiento histórico de ambos índices sin atribuir los movimientos a causas que la serie estadística no identifica."
     ],
@@ -215,6 +225,8 @@
     "contenido": [
       "El euro perdió terreno frente al dólar el viernes 5 de diciembre de 2025. La serie DEXUSEU, publicada a través de FRED, registró un valor de 1,1635 dólares por euro, frente a los 1,1659 del día anterior.",
       "La diferencia representa un descenso aproximado del 0,21 %. Sin embargo, el balance frente al viernes anterior fue positivo, ya que el 28 de noviembre la referencia se situaba en 1,1600 dólares por euro. El resultado depende, por tanto, del periodo elegido para la comparación.",
+      "El euro y el dólar se utilizan como monedas de referencia en numerosas operaciones internacionales. Cuando una empresa europea compra mercancías cuyo precio está expresado en dólares, la evolución del tipo de cambio puede modificar su coste en euros. El efecto concreto depende de las condiciones del contrato, de la fecha de pago y de los mecanismos de cobertura utilizados.",
+      "La interpretación también cambia según la moneda desde la que se observa la operación. Si el euro pierde valor frente al dólar, la cantidad de dólares que se obtiene por cada euro disminuye. Al mismo tiempo, cada dólar equivale a una cantidad mayor de euros. Esa relación explica por qué un mismo movimiento puede tener consecuencias diferentes para compradores y vendedores de distintos países, sin determinar por sí solo sus beneficios.",
       "El tipo de cambio expresa cuánto vale una moneda en relación con otra. Una caída del EUR/USD implica que una unidad de la moneda europea equivale a menos dólares.",
       "La referencia de esta serie se recoge al mediodía en Nueva York. No representa necesariamente el cierre del mercado de divisas ni el precio final aplicado por bancos y otros intermediarios."
     ],
@@ -256,6 +268,8 @@
     "contenido": [
       "Eurostat publicó el 4 de diciembre de 2025 su primera estimación del comercio minorista de octubre. Los datos iniciales apuntaron a que el volumen de ventas se había mantenido estable tanto en la eurozona como en el conjunto de la Unión Europea respecto a septiembre.",
       "La estabilidad del agregado ocultaba diferencias entre sectores. En la eurozona, las ventas de alimentos, bebidas y tabaco aumentaron un 0,3 %, mientras que las de productos no alimentarios, excluido el combustible, disminuyeron un 0,2 %.",
+      "Las ventas minoristas constituyen una aproximación a la actividad comercial de establecimientos que venden bienes al consumidor final. No abarcan todo el consumo de los hogares, puesto que una parte importante del gasto corresponde a servicios. Por esta razón, su evolución aporta información sobre una dimensión de la demanda interna, pero no sustituye a indicadores más amplios de actividad económica.",
+      "La comparación mensual también requiere considerar los patrones habituales de compra. Las campañas comerciales, las vacaciones y las diferencias de calendario pueden influir en los resultados de cada periodo. Los ajustes estadísticos buscan facilitar la comparación entre meses. Cuando se incorpora información que no estaba disponible en una primera estimación, el resultado puede modificarse, como ocurrió en la revisión posterior recogida en esta noticia.",
       "Este indicador analiza el volumen del comercio minorista, lo que ayuda a distinguir la evolución de las cantidades vendidas de los cambios en los precios.",
       "La publicación del 9 de enero de 2026 revisó al alza las estimaciones de octubre: un 0,3 % en la eurozona y un 0,2 % en la UE. La noticia conserva la fecha de la publicación inicial y deja constancia de la revisión posterior."
     ],
@@ -301,6 +315,8 @@
     "contenido": [
       "Los representantes del Consejo de la Unión Europea y del Parlamento Europeo alcanzaron el 3 de diciembre de 2025 un acuerdo provisional para eliminar gradualmente las importaciones de gas ruso. La iniciativa formaba parte de la estrategia europea de reducción de la dependencia energética de Rusia.",
       "El pacto contemplaba calendarios diferenciados para el gas natural licuado y el suministrado por gasoducto. Según el anuncio, la prohibición completa se planteaba para finales de 2026 en el primer caso y para el otoño de 2027 en el segundo.",
+      "El gas natural licuado se transporta en forma líquida y posteriormente puede volver a su estado gaseoso para incorporarse a las redes de distribución. El suministro por gasoducto, en cambio, depende de conexiones físicas entre regiones productoras y consumidoras. Estas modalidades presentan necesidades logísticas diferentes, lo que ayuda a comprender por qué una transición energética puede establecer calendarios diferenciados.",
+      "La diversificación del suministro requiere considerar tanto la disponibilidad de proveedores alternativos como la capacidad de transporte, almacenamiento y distribución. Los contratos existentes también condicionan el ritmo de adaptación de las empresas. El acuerdo provisional debe interpretarse dentro de ese proceso de reorganización comercial: establece una dirección regulatoria, pero no describe por sí solo los precios ni los volúmenes de gas que se registrarían posteriormente.",
       "La propuesta buscaba diversificar las fuentes de abastecimiento sin comprometer la seguridad del suministro. Esa transición implica adaptar las relaciones comerciales y los contratos del sector energético europeo.",
       "En la fecha del anuncio todavía faltaba completar la tramitación formal. Por ello, el acuerdo debía entenderse como un paso legislativo y no como una interrupción inmediata de todas las compras."
     ],
@@ -342,6 +358,8 @@
     "contenido": [
       "La Unión Europea y Kazajistán celebraron el 1 de diciembre de 2025 en Bruselas la vigesimosegunda reunión de su Consejo de Cooperación. El encuentro coincidió con el décimo aniversario de la firma del acuerdo de asociación reforzada entre ambas partes.",
       "Los participantes revisaron los avances de ese marco de cooperación y expresaron su intención de fortalecer los vínculos en ámbitos como las conexiones de transporte y las materias primas críticas. También abordaron cuestiones comerciales, energéticas y políticas.",
+      "Las conexiones entre Europa y Asia pueden facilitar el intercambio de mercancías cuando los sistemas de transporte cuentan con infraestructuras adecuadas y procedimientos coordinados. La cooperación institucional es relevante porque una cadena logística internacional suele atravesar varias jurisdicciones. Su funcionamiento depende de aspectos como la documentación aduanera, las conexiones ferroviarias y la coordinación entre operadores.",
+      "Las materias primas críticas reciben esa denominación por su importancia económica y por las dificultades que pueden surgir para asegurar su suministro. Su disponibilidad afecta a distintas actividades productivas, incluidas las vinculadas con la tecnología y la transición energética. El interés de ambas partes en este ámbito permite comprender el contenido económico de la reunión, aunque los compromisos generales requieren acuerdos y proyectos específicos para convertirse en operaciones comerciales.",
       "La colaboración en transporte tiene relevancia económica porque las infraestructuras y las conexiones internacionales condicionan la circulación de mercancías. Las materias primas, por su parte, son importantes para diferentes cadenas industriales.",
       "Durante el encuentro se anunció el inicio de negociaciones sobre la facilitación de visados y la readmisión de personas. El anuncio abrió un proceso de negociación, sin implicar que los acuerdos correspondientes estuvieran ya concluidos."
     ],
@@ -383,6 +401,8 @@
     "contenido": [
       "El Consejo y el Parlamento Europeo alcanzaron el 1 de diciembre de 2025 un acuerdo provisional para reformar el Sistema de Preferencias Generalizadas de la Unión Europea. Este instrumento facilita el acceso al mercado europeo de determinados productos procedentes de economías en desarrollo.",
       "Las preferencias pueden consistir en reducciones o exenciones de aranceles. Con ellas se pretende favorecer la participación comercial de los países beneficiarios, bajo condiciones fijadas por la normativa europea.",
+      "Un arancel es un derecho de aduana que puede aplicarse cuando un producto entra en un mercado. Si existe un régimen preferencial, determinadas mercancías pueden acceder a condiciones distintas de las generales. El beneficio depende de los requisitos establecidos para el país y el producto, por lo que no equivale a una eliminación universal de las obligaciones comerciales.",
+      "Las cláusulas de salvaguardia buscan proporcionar una respuesta cuando determinadas importaciones generan dificultades para los productores del mercado receptor. Su existencia muestra que el diseño de una política comercial debe considerar objetivos que pueden entrar en tensión: facilitar el intercambio internacional, favorecer el desarrollo de los países beneficiarios y atender los intereses de las industrias locales. La aplicación concreta depende del contenido final de las normas y de sus procedimientos de supervisión.",
       "La reforma acordada reforzaba los requisitos relativos a los derechos humanos y la protección ambiental, así como la supervisión del sistema. También incorporaba una relación entre las ventajas comerciales y la cooperación en materia de migración y readmisión.",
       "Desde la perspectiva económica, el régimen influye en las condiciones de acceso al mercado único. En el momento del anuncio, la reforma era un acuerdo provisional que todavía debía completar los procedimientos de aprobación correspondientes."
     ],
@@ -424,6 +444,8 @@
     "contenido": [
       "La empresa francesa Mistral AI anunció el 2 de diciembre de 2025 su nueva familia de modelos de inteligencia artificial, denominada Mistral 3. La presentación incluyó tres modelos pequeños de 3.000, 8.000 y 14.000 millones de parámetros, además de Mistral Large 3.",
       "El modelo de mayor tamaño utiliza una arquitectura de mezcla de expertos. En este tipo de arquitectura, solo una parte de los componentes del modelo participa en el procesamiento de cada elemento de la entrada, en lugar de activar todos los parámetros a la vez.",
+      "El número de parámetros es una medida del tamaño de un modelo, pero no permite determinar por sí solo la calidad de sus respuestas. También importan la arquitectura, los datos de entrenamiento y las tareas para las que se evalúa. En una familia con varios tamaños, los desarrolladores pueden comparar las necesidades de cada alternativa con los recursos informáticos disponibles.",
+      "La publicación bajo una licencia abierta facilita que terceros estudien e integren los modelos dentro de las condiciones establecidas. Sin embargo, disponer de los archivos de un modelo no elimina los requisitos de memoria ni el trabajo necesario para incorporarlo a una aplicación. Una organización debe comprobar cómo funciona con sus propios datos y necesidades, especialmente si las respuestas se utilizarán en procesos que requieren precisión y supervisión.",
       "La compañía publicó los modelos bajo la licencia Apache 2.0 y ofreció formatos orientados a distintos entornos informáticos. Los modelos pequeños amplían las opciones disponibles cuando la capacidad de cálculo es limitada.",
       "El lanzamiento aporta alternativas para desarrolladores y empresas. No obstante, la elección de un modelo depende de sus requisitos de memoria, rendimiento y calidad, que no son iguales para todas las aplicaciones."
     ],
@@ -465,6 +487,8 @@
     "contenido": [
       "Amazon Web Services presentó el 2 de diciembre de 2025 Nova 2 Sonic, una nueva versión de su modelo de inteligencia artificial orientado a conversaciones de voz en tiempo real.",
       "La herramienta permite recibir intervenciones habladas y responder mediante voz generada. Entre las novedades anunciadas figuran la incorporación del portugués y el hindi, así como opciones para ajustar la detección de pausas y mejorar la gestión de los turnos de conversación.",
+      "Una conversación mediante voz plantea requisitos diferentes de los de una interfaz exclusivamente escrita. El sistema debe gestionar el momento en que una persona termina de hablar, las interrupciones y el tiempo que transcurre hasta recibir una respuesta. Una pausa breve puede formar parte de una frase, de modo que detectarla no siempre significa que haya terminado el turno.",
+      "La incorporación de varios idiomas amplía las situaciones en las que puede utilizarse una interfaz conversacional. No obstante, la comprensión de acentos, el ruido ambiental y las expresiones propias de cada ámbito profesional pueden afectar a la experiencia. En una aplicación de atención al cliente, por ejemplo, también será necesario definir cuándo debe intervenir una persona y cómo se gestionan los datos que el usuario comunica durante la conversación.",
       "AWS añadió también la posibilidad de alternar entre mensajes de texto y voz dentro de una misma sesión. El modelo puede integrarse mediante Amazon Bedrock en aplicaciones que necesitan mantener conversaciones con los usuarios, como asistentes virtuales o sistemas de atención al cliente.",
       "El anuncio refleja el interés empresarial por interfaces que no dependan exclusivamente del teclado. Las mejoras descritas proceden de la presentación de AWS y su rendimiento efectivo dependerá del entorno y las condiciones de uso."
     ],
@@ -506,6 +530,8 @@
     "contenido": [
       "Titan OS, empresa tecnológica con sede en Barcelona, anunció el 2 de diciembre de 2025 una ronda de financiación de serie A por valor de 50 millones de euros. La operación estuvo encabezada por Highland Europe y contó con la participación de Mangrove Capital Partners y otros inversores.",
       "La actividad de la compañía se centra en el desarrollo de sistemas operativos para televisores conectados. Este software organiza el acceso a aplicaciones, contenidos audiovisuales y otros servicios que los usuarios utilizan desde sus pantallas.",
+      "Los televisores conectados combinan el uso tradicional de la pantalla con el acceso a servicios a través de internet. El sistema operativo facilita la instalación o apertura de aplicaciones y organiza la interacción con el dispositivo. Para los fabricantes, utilizar una plataforma requiere considerar la compatibilidad con los contenidos, las actualizaciones y la experiencia ofrecida al espectador.",
+      "Una ronda de serie A suele asociarse con una etapa en la que una empresa busca consolidar su producto y ampliar su actividad comercial. El capital obtenido puede financiar contratación, acuerdos y mejoras técnicas durante un periodo de crecimiento. En el caso de Titan OS, la financiación se relaciona con su apuesta por una plataforma de televisión conectada, aunque el importe de la ronda no indica cuántos dispositivos adoptarán su tecnología.",
       "En este mercado, el sistema operativo actúa como intermediario entre fabricantes, proveedores de contenido y espectadores. Por ello, el desarrollo de una plataforma independiente puede contribuir a ampliar las alternativas disponibles en el sector.",
       "La financiación tiene como propósito respaldar el crecimiento de Titan OS. La cifra anunciada corresponde al capital captado en la ronda, no a los ingresos anuales ni a los beneficios de la empresa."
     ],
@@ -547,6 +573,8 @@
     "contenido": [
       "La empresa suiza de ciberseguridad Saporo anunció el 2 de diciembre de 2025 una ronda de serie A de siete millones de euros. La operación fue liderada por TIN Capital y contó con otros inversores europeos.",
       "Fundada en 2021, la compañía desarrolla una plataforma dedicada a la seguridad de las identidades digitales en organizaciones. Su tecnología representa las relaciones entre cuentas, permisos y recursos mediante grafos, una estructura que permite visualizar conexiones entre distintos elementos.",
+      "La gestión de identidades digitales abarca las cuentas utilizadas por las personas y los sistemas de una organización, junto con los permisos asociados a cada una. A medida que se incorporan aplicaciones y servicios, resulta más difícil mantener una visión completa de esas relaciones. La revisión de permisos ayuda a que el acceso a los recursos sea coherente con las necesidades de trabajo.",
+      "Una representación mediante grafos permite organizar información como elementos relacionados entre sí, en lugar de tratar cada registro de manera aislada. En un contexto empresarial, esa estructura puede facilitar la comprensión de un conjunto amplio de datos. El interés comercial de este tipo de plataformas está vinculado a la necesidad de mantener procesos de administración y supervisión de accesos que puedan adaptarse al crecimiento de las organizaciones.",
       "Este enfoque ayuda a los equipos de seguridad a identificar configuraciones y relaciones de acceso que pueden aumentar la exposición de una organización. La propuesta se centra en detectar y reducir riesgos antes de que se materialicen incidentes.",
       "Según su comunicado, Saporo destinaría recursos a ampliar el producto y reforzar sus equipos de desarrollo, ventas y marketing durante 2026. La financiación respalda estos planes, aunque no garantiza por sí sola su cumplimiento."
     ],
@@ -588,6 +616,8 @@
     "contenido": [
       "X-energy anunció el 24 de noviembre de 2025 el cierre de una ronda de financiación de serie D de aproximadamente 700 millones de dólares. La operación fue liderada por Jane Street y reunió tanto a nuevos inversores como a participantes que ya respaldaban a la compañía.",
       "La empresa estadounidense trabaja en el desarrollo y la comercialización de tecnologías de generación de energía nuclear avanzada. De acuerdo con su comunicado, los recursos obtenidos se destinarían a ampliar sus capacidades comerciales y su cadena de suministro.",
+      "El sector eléctrico requiere coordinar decisiones empresariales con procesos de planificación y regulación. Las necesidades de financiación no se limitan a una única etapa: también intervienen los costes de desarrollo, las contrataciones y la preparación de proyectos a largo plazo. Por ello, una operación de capital puede preceder durante años a los resultados comerciales que la empresa espera alcanzar.",
+      "Desde el punto de vista de la información financiera, una ronda de serie D representa una fase de captación de recursos dentro de la trayectoria de una compañía privada. El dinero anunciado debe distinguirse de los ingresos obtenidos mediante la venta de productos o servicios. También conviene separar las expectativas de expansión de los hitos ya completados, especialmente en actividades sujetas a autorizaciones y calendarios de ejecución prolongados.",
       "La noticia se enmarca en el debate sobre cómo atender las necesidades de electricidad de la industria y otros grandes consumidores. Los proyectos energéticos de este tipo requieren inversiones prolongadas, planificación y autorizaciones antes de entrar en funcionamiento.",
       "La ronda constituye un anuncio de financiación, no la confirmación de nuevas instalaciones operativas. Horizonte incorpora este acontecimiento como antecedente de su edición de diciembre, conservando la fecha original."
     ],
@@ -612,6 +642,671 @@
       {
         "nombre": "X-energy",
         "url": "https://x-energy.com/news/x-energy-closes-oversubscribed-700-million-series-d-financing-round-to-continue-expansion-to-meet-global-energy-demand/"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "categoria": "mercados",
+    "titulo": "Los fondos cotizados respaldados por oro suman seis meses de entradas",
+    "subtitulo": "El Consejo Mundial del Oro publica su balance de noviembre.",
+    "resumen": "Los fondos respaldados por oro físico registraron entradas netas de 5.200 millones de dólares durante noviembre de 2025.",
+    "claves": [
+      "Entradas netas de 5.200 millones de dólares.",
+      "Sexto mes consecutivo de entradas.",
+      "Asia encabezó las aportaciones del mes."
+    ],
+    "contenido": [
+      "El Consejo Mundial del Oro publicó el 5 de diciembre de 2025 su balance de noviembre sobre los fondos cotizados respaldados por oro físico. Estos vehículos registraron entradas netas de 5.200 millones de dólares, prolongando a seis meses la secuencia de aportaciones positivas.",
+      "El informe atribuyó el principal impulso a los fondos asiáticos. Las entradas en Norteamérica fueron más moderadas que en octubre y los fondos europeos volvieron a presentar un saldo positivo. El patrimonio conjunto alcanzó un nuevo máximo mensual.",
+      "Las entradas netas se calculan teniendo en cuenta las aportaciones y las retiradas de recursos durante el periodo estudiado. Cuando el saldo es positivo, el importe incorporado supera al retirado. Este concepto no debe confundirse con la variación del patrimonio de un fondo, que también puede cambiar como consecuencia de la evolución del precio de sus activos.",
+      "La distribución geográfica de los flujos ayuda a comprender si el movimiento se concentra en una región o se reparte entre varios mercados. Las diferencias pueden estar relacionadas con circunstancias económicas y monetarias distintas, aunque el saldo publicado no identifica por sí mismo las razones de cada operación. El informe del Consejo Mundial del Oro ofrece una perspectiva agregada que permite distinguir estos movimientos de las variaciones diarias de la cotización.",
+      "Un fondo cotizado es un instrumento que se negocia en bolsa. En el caso analizado, sus activos están vinculados a existencias de oro físico. Los flujos netos permiten observar cuánto capital entra o sale durante un periodo concreto.",
+      "El estudio describe el comportamiento pasado de estos productos. Las aportaciones registradas no permiten anticipar por sí solas la evolución futura del precio del metal."
+    ],
+    "imagen": {
+      "ruta": "assets/images/oro.jpg",
+      "alt": "Lingotes de oro expuestos en el Museo del Banco de Inglaterra",
+      "credito": "Avelludo / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Swiss_gold_bars_at_the_Bank_of_England_Museum.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-05",
+    "prioridad": 3,
+    "etiquetas": [
+      "Oro",
+      "Fondos cotizados",
+      "Mercados"
+    ],
+    "fuentes": [
+      {
+        "nombre": "World Gold Council",
+        "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2025/12"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "categoria": "mercados",
+    "titulo": "Ocho países de la OPEP+ mantienen la pausa en los aumentos de producción",
+    "subtitulo": "El grupo reafirma su calendario para el primer trimestre de 2026.",
+    "resumen": "Los países participantes confirmaron el 30 de noviembre que no incrementarían sus objetivos de producción durante los tres primeros meses de 2026.",
+    "claves": [
+      "Reunión celebrada el 30 de noviembre de 2025.",
+      "Pausa prevista entre enero y marzo de 2026.",
+      "Los participantes seguirían revisando las condiciones del mercado."
+    ],
+    "contenido": [
+      "Ocho países de la OPEP+ celebraron una reunión el 30 de noviembre de 2025 para revisar la situación del mercado petrolero. En ella reafirmaron la decisión adoptada a principios de noviembre de pausar los incrementos de producción durante enero, febrero y marzo de 2026.",
+      "Entre los participantes figuraban Arabia Saudí, Rusia, Irak y Emiratos Árabes Unidos. El comunicado vinculó la decisión a factores estacionales y señaló que los países continuarían vigilando la evolución del mercado.",
+      "Una decisión de mantener una pausa en los aumentos de producción se refiere al calendario de incrementos previamente establecido. No equivale necesariamente a anunciar un nuevo recorte sobre la producción efectiva. La distinción resulta importante al interpretar las declaraciones del grupo, ya que las cantidades anunciadas y las finalmente producidas no siempre coinciden de manera exacta.",
+      "En el mercado petrolero, la oferta debe analizarse junto con el consumo y las existencias almacenadas. Los cambios estacionales pueden alterar la demanda de determinados combustibles, mientras que los inventarios permiten disponer de recursos entre distintos momentos de producción y consumo. La revisión periódica de estas condiciones explica la importancia de los comunicados del grupo para conocer sus decisiones, sin convertirlas en una previsión segura de precios.",
+      "Los acuerdos de producción son relevantes para el mercado energético porque afectan a las expectativas sobre la oferta de petróleo. No obstante, la demanda, los inventarios y las decisiones de productores ajenos al grupo también influyen en las cotizaciones.",
+      "La decisión se refería a los incrementos voluntarios de esos ocho participantes. No significaba que todos los productores mundiales fueran a mantener invariable su extracción durante el trimestre."
+    ],
+    "imagen": {
+      "ruta": "assets/images/petroleo.jpg",
+      "alt": "Bombas de extracción de petróleo en California",
+      "credito": "Knipptang / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Pumpjacks.JPG",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-11-30",
+    "prioridad": 3,
+    "etiquetas": [
+      "Petróleo",
+      "OPEP+",
+      "Energía"
+    ],
+    "fuentes": [
+      {
+        "nombre": "OPEP",
+        "url": "https://opec.org/pr-detail/583-30-november-2025.html"
+      },
+      {
+        "nombre": "Saudi Press Agency",
+        "url": "https://www.spa.gov.sa/en/N2455733"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "categoria": "mercados",
+    "titulo": "El BCE advierte de la vulnerabilidad de los mercados ante posibles correcciones",
+    "subtitulo": "El informe de estabilidad financiera analiza la concentración bursátil y las valoraciones elevadas.",
+    "resumen": "El Banco Central Europeo señaló que los mercados seguían expuestos a ajustes bruscos pese a la mejora de algunos indicadores de incertidumbre.",
+    "claves": [
+      "Informe publicado el 26 de noviembre de 2025.",
+      "Riesgos asociados a valoraciones y concentración bursátil.",
+      "Preocupación por las finanzas públicas y el mercado de bonos."
+    ],
+    "contenido": [
+      "El Banco Central Europeo publicó el 26 de noviembre de 2025 su informe semestral de estabilidad financiera. El documento examinó cómo las tensiones comerciales y la incertidumbre económica podían afectar al sistema financiero de la eurozona.",
+      "El BCE señaló que las bolsas habían alcanzado niveles elevados y que la concentración en determinados valores aumentaba la exposición a cambios repentinos de expectativas. También identificó posibles tensiones en los mercados de deuda pública de algunas economías avanzadas.",
+      "El seguimiento de la estabilidad financiera incluye la observación de cómo se relacionan los bancos, los inversores institucionales y los mercados de capitales. Una perturbación que afecta a un activo puede tener consecuencias diferentes según la exposición de cada entidad. Por ello, la evaluación no se limita a determinar si los principales índices bursátiles han subido o bajado.",
+      "La concentración aparece cuando una parte importante del valor de un mercado depende de un número reducido de compañías o sectores. En esas circunstancias, los cambios de valoración pueden tener un efecto relevante sobre el conjunto. Los informes de estabilidad analizan estas relaciones junto con otros riesgos, como la capacidad de financiación y la liquidez, entendida como la facilidad para realizar operaciones sin alterar excesivamente los precios.",
+      "La estabilidad financiera se refiere a la capacidad de los mercados y las instituciones para desempeñar sus funciones incluso cuando aparecen perturbaciones. Una caída de las valoraciones puede afectar a los balances de diferentes entidades y a las condiciones de financiación.",
+      "El informe plantea escenarios de riesgo y no predice la fecha de una caída bursátil. Su finalidad es identificar vulnerabilidades y facilitar la supervisión del sistema financiero."
+    ],
+    "imagen": {
+      "ruta": "assets/images/bce-estabilidad.jpg",
+      "alt": "Edificio del Banco Central Europeo en Fráncfort",
+      "credito": "acediscovery / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:European_Central_Bank_building,_Frankfurt.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-11-26",
+    "prioridad": 3,
+    "etiquetas": [
+      "BCE",
+      "Estabilidad financiera",
+      "Bolsa"
+    ],
+    "fuentes": [
+      {
+        "nombre": "BCE — Financial Stability Review",
+        "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202511~263b5810d4.en.html"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "categoria": "economia",
+    "titulo": "La estimación inicial de inflación de la eurozona sube al 2,2 %",
+    "subtitulo": "Eurostat difundió el avance de noviembre antes del dato definitivo.",
+    "resumen": "La primera estimación situó la inflación interanual de noviembre de 2025 en el 2,2 %, aunque posteriormente se revisó al 2,1 %.",
+    "claves": [
+      "Estimación inicial: 2,2 %.",
+      "Inflación de los servicios estimada en el 3,5 %.",
+      "Dato definitivo publicado el 17 de diciembre: 2,1 %."
+    ],
+    "contenido": [
+      "Eurostat publicó el 2 de diciembre de 2025 su estimación preliminar de la inflación de noviembre en la eurozona. El indicador apuntaba inicialmente a una tasa interanual del 2,2 %, una décima por encima del registro de octubre.",
+      "El avance mostraba diferencias entre los componentes del índice. Los servicios presentaban una subida estimada del 3,5 %, mientras que los precios energéticos seguían situándose por debajo de los del mismo mes del año anterior.",
+      "Una tasa de inflación positiva indica que el nivel general de precios es superior al del periodo de comparación. Si esa tasa disminuye, los precios pueden seguir aumentando, aunque a un ritmo menor. Esta diferencia entre el nivel de precios y su velocidad de crecimiento es esencial para interpretar las noticias sobre inflación y su relación con el poder adquisitivo.",
+      "Los componentes del índice no tienen necesariamente la misma evolución ni el mismo peso en el cálculo. La energía, los alimentos y los servicios pueden mostrar movimientos diferentes durante un mismo mes. Además, el gasto de cada hogar presenta una composición particular, de manera que su experiencia no tiene por qué coincidir con la tasa media. La publicación definitiva permite incorporar información adicional y precisar la primera estimación del indicador.",
+      "La inflación interanual compara el nivel de precios con el registrado doce meses antes. Por ello, no equivale al incremento de precios experimentado exclusivamente durante el último mes. La publicación anticipada permite seguir su evolución antes de disponer de todos los datos.",
+      "El 17 de diciembre, Eurostat publicó una tasa definitiva del 2,1 %, estable respecto a octubre. Esta noticia conserva la fecha del anuncio preliminar y recoge expresamente la corrección posterior."
+    ],
+    "imagen": {
+      "ruta": "assets/images/inflacion-eurozona.jpg",
+      "alt": "Caja de un supermercado en Tauberbischofsheim, Alemania",
+      "credito": "Triplec85 / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Supermarket_checkout_Tegut_Tauberbischofsheim.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-02",
+    "prioridad": 3,
+    "etiquetas": [
+      "Inflación",
+      "Eurozona",
+      "Precios"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Eurostat — estimación preliminar",
+        "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-02122025-ap?etrans=pt"
+      },
+      {
+        "nombre": "Eurostat — dato definitivo",
+        "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122025-ap"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "categoria": "economia",
+    "titulo": "El desempleo de la eurozona se mantiene en el 6,4 % en octubre",
+    "subtitulo": "La tasa de paro de la Unión Europea se situó en el 6,0 %.",
+    "resumen": "Eurostat publicó el 2 de diciembre sus estimaciones de desempleo correspondientes a octubre de 2025.",
+    "claves": [
+      "Tasa de paro de la eurozona: 6,4 %.",
+      "Tasa de paro de la UE: 6,0 %.",
+      "Desempleo juvenil en la eurozona: 14,8 %."
+    ],
+    "contenido": [
+      "Eurostat publicó el 2 de diciembre de 2025 los datos de desempleo correspondientes a octubre. La tasa desestacionalizada de la eurozona se situó en el 6,4 %, sin variación respecto a la estimación revisada de septiembre. Para la Unión Europea, el porcentaje fue del 6,0 %.",
+      "El organismo calculó que aproximadamente 11 millones de personas estaban desempleadas en los países del euro. El indicador juvenil, referido a personas menores de 25 años dentro de la población activa, se situó en el 14,8 % en esa zona.",
+      "Para clasificar a una persona como desempleada, las estadísticas laborales aplican criterios relativos a la ausencia de empleo, la disponibilidad para trabajar y la búsqueda de trabajo. Una persona que no está ocupada no se incluye automáticamente en la cifra de paro. Esta distinción permite entender por qué la tasa de desempleo y la tasa de empleo no son indicadores complementarios simples.",
+      "El ajuste estacional facilita las comparaciones al intentar separar patrones que se repiten en ciertas épocas del año de otros cambios del mercado laboral. También es importante distinguir los resultados generales de los de grupos concretos, como los jóvenes. La tasa correspondiente a estos últimos se calcula sobre la población activa de su grupo de edad y no sobre todas las personas menores de 25 años.",
+      "La tasa de paro relaciona el número de desempleados con la población activa. No se calcula sobre todos los habitantes, por lo que su interpretación requiere tener en cuenta quién participa en el mercado laboral.",
+      "Estas cifras permiten comparar diferentes economías utilizando criterios estadísticos armonizados. Corresponden a la publicación de diciembre y pueden estar sujetas a revisiones posteriores."
+    ],
+    "imagen": {
+      "ruta": "assets/images/empleo-europa.jpg",
+      "alt": "Oficina de empleo en Halle, Alemania",
+      "credito": "Reise Reise / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Halle_Agentur_f%C3%BCr_Arbeit.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-02",
+    "prioridad": 3,
+    "etiquetas": [
+      "Empleo",
+      "Desempleo",
+      "Europa"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122025-bp"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "categoria": "economia",
+    "titulo": "La OCDE prevé una moderación del crecimiento mundial en 2026",
+    "subtitulo": "La organización publicó sus perspectivas económicas de diciembre.",
+    "resumen": "El informe de diciembre de 2025 proyectaba un crecimiento mundial del 2,9 % para 2026 y del 3,1 % para 2027.",
+    "claves": [
+      "Crecimiento mundial previsto para 2025: 3,2 %.",
+      "Previsión de 2026: 2,9 %.",
+      "Previsión de 2027: 3,1 %."
+    ],
+    "contenido": [
+      "La Organización para la Cooperación y el Desarrollo Económicos presentó el 2 de diciembre de 2025 una nueva edición de sus perspectivas económicas. En ella proyectaba una desaceleración de la economía mundial, desde un crecimiento del 3,2 % en 2025 hasta el 2,9 % en 2026.",
+      "El documento contemplaba diferencias entre las principales economías. Para Estados Unidos estimaba un crecimiento del 1,7 % en 2026, mientras que para la eurozona calculaba un avance del 1,2 %. La previsión correspondiente a China era del 4,4 %.",
+      "Las previsiones económicas suelen reunir estimaciones de producción, consumo, inversión y comercio para construir una visión de conjunto. El crecimiento proyectado representa una variación del PIB respecto al periodo anterior. Una desaceleración significa que la producción aumenta a un ritmo menor, no necesariamente que disminuya. Esta diferencia permite interpretar correctamente el cambio entre las tasas previstas para 2025 y 2026.",
+      "Los informes internacionales también permiten comparar escenarios de distintas economías bajo un marco común. Sin embargo, las características de cada país, sus políticas y su relación con los mercados exteriores pueden producir resultados distintos. Las previsiones sirven como referencia para analizar esos escenarios, pero deben revisarse cuando aparecen nuevos datos. El informe de diciembre corresponde a la información disponible en aquel momento y no constituye una evaluación posterior de su cumplimiento.",
+      "Estas proyecciones intentan describir cómo podría evolucionar la actividad a partir de la información disponible cuando se elabora el informe. Las condiciones comerciales, los precios y las políticas económicas pueden modificar posteriormente ese escenario.",
+      "La OCDE esperaba una recuperación moderada del crecimiento mundial en 2027. Se trata de estimaciones realizadas en diciembre de 2025, no de resultados definitivos de esos ejercicios."
+    ],
+    "imagen": {
+      "ruta": "assets/images/ocde.jpg",
+      "alt": "Señal que indica la dirección de la sede de la OCDE en París",
+      "credito": "Nick-D / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sign_in_Paris_showing_the_way_to_the_OECD_headquarters.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-02",
+    "prioridad": 3,
+    "etiquetas": [
+      "OCDE",
+      "PIB",
+      "Previsiones"
+    ],
+    "fuentes": [
+      {
+        "nombre": "OCDE — Perspectivas económicas",
+        "url": "https://www.oecd.org/en/about/news/press-releases/2025/12/global-economy-proves-resilient-but-remains-fragile.html"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "categoria": "geopolitica",
+    "titulo": "La UE y Chile celebran las primeras reuniones de sus nuevos acuerdos",
+    "subtitulo": "Los encuentros de Bruselas refuerzan el marco de cooperación bilateral.",
+    "resumen": "Las instituciones europeas y chilenas celebraron reuniones los días 26 y 27 de noviembre para dar seguimiento a sus acuerdos políticos y comerciales.",
+    "claves": [
+      "Encuentros celebrados en Bruselas.",
+      "El acuerdo comercial interino entró en vigor en febrero de 2025.",
+      "Primeros consejos conjuntos bajo los nuevos instrumentos."
+    ],
+    "contenido": [
+      "La Unión Europea y Chile celebraron en Bruselas los primeros encuentros institucionales de sus nuevos acuerdos bilaterales los días 26 y 27 de noviembre de 2025. Los representantes de ambas partes participaron en el Consejo Conjunto y en el Consejo de Comercio.",
+      "El comunicado recordó que el Acuerdo Comercial Interino había entrado en vigor el 1 de febrero de 2025 y que la aplicación provisional del Acuerdo Marco Avanzado había comenzado en junio. Ambos instrumentos actualizan las relaciones entre las dos partes.",
+      "Los acuerdos comerciales establecen condiciones bajo las cuales las empresas pueden intercambiar bienes y servicios entre los mercados participantes. Su aplicación requiere procedimientos que permitan conocer qué normas corresponden a cada operación. El trabajo de los órganos conjuntos puede contribuir a identificar dificultades y aclarar cuestiones que surjan durante el desarrollo de la relación bilateral.",
+      "La aplicación provisional de un acuerdo permite poner en marcha determinadas disposiciones antes de que finalicen todos los trámites necesarios para su entrada en vigor completa. No todos los instrumentos internacionales siguen exactamente el mismo procedimiento. En este caso, la distinción entre el Acuerdo Comercial Interino y el Acuerdo Marco Avanzado ayuda a entender por qué las reuniones de noviembre se centraron en la coordinación de compromisos previamente establecidos.",
+      "La existencia de mecanismos de seguimiento permite revisar la aplicación de los compromisos y tratar las dificultades que puedan aparecer en los intercambios comerciales. Los acuerdos establecen reglas que afectan a las empresas que realizan operaciones entre diferentes mercados.",
+      "Estas reuniones no supusieron la creación de un nuevo tratado. Constituyeron una etapa de aplicación y coordinación de los instrumentos ya acordados."
+    ],
+    "imagen": {
+      "ruta": "assets/images/chile-puerto.jpg",
+      "alt": "Puerto de Valparaíso, Chile",
+      "credito": "Peretz Partensky / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Port_of_Valparaiso.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-11-27",
+    "prioridad": 3,
+    "etiquetas": [
+      "Chile",
+      "Unión Europea",
+      "Comercio"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Consejo de la UE",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2025/11/27/joint-statement-following-the-eu-chile-joint-council-and-eu-chile-trade-council/"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "categoria": "geopolitica",
+    "titulo": "El Consejo de la UE avanza en la aplicación del acuerdo arancelario con Estados Unidos",
+    "subtitulo": "La institución fija su posición para negociar dos reglamentos comerciales.",
+    "resumen": "El Consejo aprobó el 28 de noviembre sus mandatos de negociación para aplicar elementos del marco comercial entre la UE y Estados Unidos.",
+    "claves": [
+      "Mandatos adoptados el 28 de noviembre.",
+      "Cambios previstos en aranceles de determinados productos.",
+      "Pendiente entonces de negociación con el Parlamento."
+    ],
+    "contenido": [
+      "El Consejo de la Unión Europea anunció el 28 de noviembre de 2025 la aprobación de dos mandatos de negociación relacionados con el marco comercial entre la UE y Estados Unidos. La decisión permitía avanzar en la tramitación de medidas sobre derechos de aduana.",
+      "Una de las propuestas contemplaba eliminar los aranceles restantes sobre productos industriales estadounidenses y establecer condiciones preferentes para determinados productos agrícolas y pesqueros. La otra se refería al régimen aplicado a ciertas importaciones de bogavante.",
+      "Los derechos de aduana influyen en el coste de entrada de mercancías en un mercado. Su modificación puede cambiar las condiciones en las que compiten los proveedores nacionales y extranjeros. No obstante, el precio final también depende del transporte, los márgenes comerciales, los impuestos internos y otros costes de distribución. El efecto de una reducción arancelaria no tiene por qué trasladarse íntegramente al consumidor.",
+      "En el procedimiento legislativo europeo, una posición negociadora del Consejo no equivale todavía al texto definitivo de una norma. El diálogo con el Parlamento permite discutir las condiciones que se incorporarán al resultado final. Las salvaguardias mencionadas en el anuncio forman parte de ese equilibrio entre apertura comercial y protección frente a posibles perturbaciones, cuya aplicación debe atender a los requisitos concretos que finalmente se aprueben.",
+      "El Consejo incorporó mecanismos de seguimiento y salvaguardias para responder a posibles efectos negativos sobre productores europeos. Estas disposiciones resultan relevantes porque una modificación arancelaria puede alterar los costes de importación y la competencia entre proveedores.",
+      "Los mandatos expresaban la posición negociadora del Consejo. En aquel momento todavía era necesario alcanzar un acuerdo con el Parlamento Europeo antes de completar la aprobación de las medidas."
+    ],
+    "imagen": {
+      "ruta": "assets/images/puerto-eeuu.jpg",
+      "alt": "Vista del puerto de Los Ángeles con buques portacontenedores",
+      "credito": "Downtowngal / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:View_of_Port_of_Los_Angeles_with_container_ships.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-11-28",
+    "prioridad": 3,
+    "etiquetas": [
+      "Aranceles",
+      "Estados Unidos",
+      "Comercio"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Consejo de la UE",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2025/11/28/eu-us-trade-relations-council-moves-forward-in-implementing-the-tariff-elements-of-the-joint-statement/"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "categoria": "geopolitica",
+    "titulo": "La Unión Europea y la Unión Africana refuerzan su asociación en Luanda",
+    "subtitulo": "La séptima cumbre concluye con una declaración conjunta.",
+    "resumen": "Los representantes de ambas uniones se reunieron los días 24 y 25 de noviembre de 2025 para abordar la cooperación económica y política.",
+    "claves": [
+      "Cumbre celebrada en Luanda, Angola.",
+      "Veinticinco años de asociación entre ambas uniones.",
+      "Declaración conjunta al concluir el encuentro."
+    ],
+    "contenido": [
+      "La séptima cumbre entre la Unión Europea y la Unión Africana tuvo lugar los días 24 y 25 de noviembre de 2025 en Luanda, capital de Angola. El encuentro reunió a representantes de ambos continentes para revisar sus relaciones y establecer prioridades de colaboración.",
+      "La reunión coincidió con el vigesimoquinto aniversario de la asociación entre las dos organizaciones. Entre los asuntos abordados figuraron el desarrollo sostenible, la prosperidad económica, la gobernanza y la movilidad de las personas.",
+      "Las cumbres entre organizaciones regionales sirven para establecer líneas de cooperación que abarcan a países con necesidades y capacidades diferentes. Una prioridad compartida puede dar lugar a acuerdos de financiación, programas de asistencia técnica o proyectos de infraestructura. La concreción de esas iniciativas requiere determinar quién participa, qué recursos aporta y cómo se supervisará su desarrollo.",
+      "En el ámbito económico, la mejora de conexiones de transporte y servicios puede facilitar la actividad de empresas que operan en distintos mercados. No obstante, las necesidades de infraestructura y desarrollo varían entre regiones, por lo que los proyectos deben adaptarse a las condiciones locales. La declaración de Luanda constituye un marco político para esa colaboración y debe distinguirse de los contratos o programas específicos que puedan surgir a partir de ella.",
+      "Desde la perspectiva económica, la cooperación internacional puede facilitar proyectos de infraestructura, relaciones comerciales y programas de inversión. El desarrollo de estas iniciativas depende de acuerdos concretos y de la coordinación entre las instituciones y los países participantes.",
+      "Al término de la cumbre, los dirigentes aprobaron una declaración conjunta. Este documento refleja compromisos políticos generales y no implica que todos los proyectos mencionados se hayan ejecutado inmediatamente."
+    ],
+    "imagen": {
+      "ruta": "assets/images/luanda.jpg",
+      "alt": "Vista aérea histórica de Luanda, Angola",
+      "credito": "Paulo César Santos / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC0 1.0",
+      "urlLicencia": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Luanda_from_above.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-11-25",
+    "prioridad": 3,
+    "etiquetas": [
+      "África",
+      "Europa",
+      "Cooperación"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Consejo Europeo",
+        "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2025/11/24-25/"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "categoria": "tecnologia",
+    "titulo": "Anthropic presenta Claude Opus 4.5",
+    "subtitulo": "El modelo incorpora mejoras orientadas a programación y tareas complejas.",
+    "resumen": "Anthropic anunció el 24 de noviembre de 2025 una nueva versión de su modelo de inteligencia artificial para tareas profesionales y de desarrollo.",
+    "claves": [
+      "Presentación el 24 de noviembre de 2025.",
+      "Mejoras anunciadas en programación y tareas con herramientas.",
+      "Resultados comunicados por la propia compañía."
+    ],
+    "contenido": [
+      "Anthropic presentó el 24 de noviembre de 2025 Claude Opus 4.5, una nueva versión de su familia de modelos de inteligencia artificial. La compañía destacó mejoras en tareas de programación, uso de herramientas informáticas y actividades que requieren varios pasos de razonamiento.",
+      "El anuncio incluyó evaluaciones del modelo y experiencias comunicadas por empresas que habían participado en pruebas previas. Entre los ejemplos mencionados figuraban la revisión de código y la elaboración de documentos de trabajo.",
+      "Las evaluaciones de programación pueden medir capacidades diferentes, como interpretar un problema, localizar un fallo o producir una modificación que supere determinadas pruebas. El resultado depende del conjunto de ejercicios y de las herramientas disponibles para el modelo. Por esta razón, una mejora en una evaluación concreta no representa necesariamente una mejora de igual magnitud en cualquier proyecto informático.",
+      "La integración de asistentes de IA en el desarrollo de software también plantea cuestiones de mantenimiento y comprensión del código. Una modificación propuesta puede funcionar en un ejemplo y presentar dificultades cuando se incorpora a una aplicación más amplia. Las pruebas, la lectura del código y la comprobación de sus dependencias siguen siendo necesarias. El anuncio de Anthropic permite conocer el objetivo de su nueva versión sin sustituir esas comprobaciones independientes.",
+      "Los modelos destinados a programación pueden ayudar a interpretar instrucciones, explicar fragmentos de código o proponer modificaciones. Su utilidad depende de la tarea, de la información facilitada y de la comprobación de los resultados por parte del usuario.",
+      "Las evaluaciones publicadas por Anthropic describen las condiciones concretas de sus pruebas. No garantizan que el modelo produzca respuestas correctas en todos los entornos ni sustituyen la revisión humana del código."
+    ],
+    "imagen": {
+      "ruta": "assets/images/claude-programacion.jpg",
+      "alt": "Ordenador portátil mostrando código de programación",
+      "credito": "Negative Space / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC0 1.0",
+      "urlLicencia": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-11-24",
+    "prioridad": 3,
+    "etiquetas": [
+      "IA",
+      "Anthropic",
+      "Programación"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Anthropic",
+        "url": "https://www.anthropic.com/news/claude-opus-4-5"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "categoria": "tecnologia",
+    "titulo": "Google incorpora Gemini 3 Deep Think a su aplicación",
+    "subtitulo": "El nuevo modo se dirigía a tareas de razonamiento complejo.",
+    "resumen": "Google anunció el 4 de diciembre de 2025 la disponibilidad de Deep Think para suscriptores de Google AI Ultra.",
+    "claves": [
+      "Anuncio del 4 de diciembre de 2025.",
+      "Modo orientado a matemáticas, ciencia y lógica.",
+      "Disponibilidad inicial para Google AI Ultra."
+    ],
+    "contenido": [
+      "Google anunció el 4 de diciembre de 2025 la incorporación de Gemini 3 Deep Think a su aplicación de inteligencia artificial. Según la compañía, el modo estaba diseñado para resolver problemas complejos de matemáticas, ciencia y lógica que requieren un razonamiento más elaborado.",
+      "El lanzamiento se dirigió inicialmente a los suscriptores de Google AI Ultra. La opción aparecía dentro de la aplicación Gemini junto con los demás modos y modelos disponibles para esos usuarios.",
+      "Los problemas que requieren razonamiento elaborado pueden implicar varias etapas, como interpretar las condiciones de partida, establecer relaciones y comprobar que la conclusión es compatible con los datos. En matemáticas, por ejemplo, no basta con obtener un resultado numérico si los pasos utilizados no son válidos. La disponibilidad de un modo especializado pretende atender consultas con esas características.",
+      "Desde el punto de vista de la experiencia de usuario, ofrecer diferentes modos dentro de una aplicación permite distinguir entre consultas rápidas y tareas que requieren una elaboración mayor. El acceso inicial condicionado a una suscripción también forma parte de las características comerciales del lanzamiento. Las capacidades y condiciones aquí descritas corresponden al anuncio de diciembre de 2025, no a una comprobación de las modalidades de acceso disponibles en fechas posteriores.",
+      "La incorporación de diferentes modos de razonamiento permite adaptar el funcionamiento de una herramienta de inteligencia artificial a las características de cada consulta. Las tareas sencillas y los problemas que exigen analizar varias alternativas pueden presentar necesidades diferentes.",
+      "Google describió el lanzamiento como una mejora de capacidad en sus propias evaluaciones. El anuncio no establece que todas las respuestas sean correctas, ni elimina la necesidad de contrastar los resultados cuando se utilizan para estudiar o trabajar."
+    ],
+    "imagen": {
+      "ruta": "assets/images/google-gemini.jpg",
+      "alt": "Señal de bienvenida en el complejo Googleplex de California",
+      "credito": "Coolcaesar / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Googleplexwelcomesign.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-04",
+    "prioridad": 3,
+    "etiquetas": [
+      "Google",
+      "Gemini",
+      "IA"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Google",
+        "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3-deep-think/"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "categoria": "tecnologia",
+    "titulo": "AWS anuncia servidores de IA equipados con Trainium3",
+    "subtitulo": "La plataforma amplía sus recursos de computación para modelos de inteligencia artificial.",
+    "resumen": "Amazon Web Services anunció el 2 de diciembre de 2025 la disponibilidad de sus sistemas EC2 Trn3 UltraServers.",
+    "claves": [
+      "Anuncio el 2 de diciembre de 2025.",
+      "Servidores equipados con Trainium3.",
+      "Infraestructura destinada a cargas de trabajo de IA."
+    ],
+    "contenido": [
+      "Amazon Web Services presentó el 2 de diciembre de 2025 sus sistemas EC2 Trn3 UltraServers, equipados con la nueva generación de procesadores Trainium3. La infraestructura está orientada al procesamiento de cargas de inteligencia artificial generativa en la nube.",
+      "Según AWS, los nuevos sistemas mejoran el rendimiento y la capacidad de memoria respecto a la generación anterior. El anuncio destaca su uso en el entrenamiento de modelos y en la ejecución de aplicaciones que necesitan procesar grandes volúmenes de información.",
+      "El entrenamiento y la inferencia son dos tareas diferentes en el ciclo de vida de un modelo de inteligencia artificial. El entrenamiento ajusta los parámetros a partir de datos, mientras que la inferencia utiliza un modelo ya preparado para producir resultados. Ambas actividades consumen recursos informáticos, pero sus requisitos pueden variar según el tamaño del modelo y la cantidad de solicitudes procesadas.",
+      "La oferta de infraestructura especializada en la nube permite que distintas organizaciones estudien alternativas de capacidad sin gestionar directamente todo el equipamiento. La comparación entre sistemas requiere considerar el software compatible, la memoria disponible y el rendimiento en tareas concretas. Una mejora anunciada por un proveedor debe interpretarse dentro de las condiciones de la medición, especialmente cuando se utiliza para estimar costes de ejecución o tiempos de procesamiento.",
+      "La computación en la nube permite a las organizaciones utilizar recursos informáticos remotos sin adquirir necesariamente todos los servidores físicos. En aplicaciones de IA, la memoria y la capacidad de procesamiento condicionan qué tareas pueden realizarse y cuánto tiempo requieren.",
+      "Las cifras de rendimiento difundidas proceden de AWS. La eficiencia real de esta infraestructura depende de los modelos utilizados, de su configuración y de las características de cada trabajo."
+    ],
+    "imagen": {
+      "ruta": "assets/images/aws-servidores.jpg",
+      "alt": "Sala de servidores de BalticServers, imagen de contexto",
+      "credito": "Fleshas / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-02",
+    "prioridad": 3,
+    "etiquetas": [
+      "AWS",
+      "Centros de datos",
+      "IA"
+    ],
+    "fuentes": [
+      {
+        "nombre": "AWS",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "categoria": "startups",
+    "titulo": "Sokin anuncia una ronda de financiación de 50 millones de dólares",
+    "subtitulo": "La empresa de pagos internacionales obtiene capital de serie B.",
+    "resumen": "Sokin anunció financiación para ampliar su presencia internacional y desarrollar su plataforma de servicios empresariales.",
+    "claves": [
+      "Ronda de serie B de 50 millones de dólares.",
+      "Prysm Capital lideró la operación.",
+      "Anuncio publicado el 1 de diciembre de 2025."
+    ],
+    "contenido": [
+      "La empresa de tecnología financiera Sokin anunció el 1 de diciembre de 2025 una ronda de serie B por valor de 50 millones de dólares. La financiación estuvo liderada por Prysm Capital y contó con la participación de otros inversores, incluidos fondos gestionados por Morgan Stanley Expansion Capital.",
+      "La actividad de Sokin se centra en herramientas empresariales relacionadas con pagos internacionales y gestión de diferentes monedas. La compañía ofrece una plataforma que busca concentrar varias operaciones financieras de empresas con actividad en distintos países.",
+      "Los pagos entre empresas de diferentes países pueden requerir conversiones de moneda y la coordinación entre varios sistemas financieros. Esto introduce necesidades de seguimiento, documentación y conciliación de operaciones. Las plataformas especializadas buscan reunir parte de esa actividad para facilitar su gestión, aunque los costes y las condiciones concretas dependen de los servicios contratados.",
+      "La denominación serie B identifica una etapa de financiación que suele estar relacionada con la consolidación y ampliación de un negocio. La valoración comunicada en una ronda refleja las condiciones atribuidas a la empresa durante la operación, pero no equivale al dinero que ha recibido. En el anuncio de Sokin, ambas cifras aportan información diferente sobre la captación de capital y las expectativas de sus participantes.",
+      "Según su comunicado, los recursos de la ronda respaldarían el desarrollo del producto, la ampliación de su infraestructura y la expansión en mercados internacionales. La empresa también comunicó una valoración de 300 millones de dólares.",
+      "El anuncio recoge cifras y planes facilitados por la propia compañía y sus inversores. La valoración de una empresa privada no equivale a su facturación ni garantiza sus resultados futuros."
+    ],
+    "imagen": {
+      "ruta": "assets/images/sokin-pagos.jpg",
+      "alt": "Terminal de pagos, imagen ilustrativa de servicios financieros",
+      "credito": "Абдырашит Сатылганов / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Payment_terminal.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-01",
+    "prioridad": 3,
+    "etiquetas": [
+      "Fintech",
+      "Pagos",
+      "Financiación"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Morgan Stanley — comunicado",
+        "url": "https://www.morganstanley.com/im/en-no/institutional-investor/insights/press-release/sokin-raises-50m-series-b-following-100-percent-year-on-year-growth.html"
+      },
+      {
+        "nombre": "Sokin",
+        "url": "https://sokin.com/news/sokin-raises-50m-series-b-following-100-year-on-year-growth"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "categoria": "startups",
+    "titulo": "Rail-Flow capta 12,5 millones de euros para su plataforma logística",
+    "subtitulo": "La compañía alemana anuncia una ronda de serie A.",
+    "resumen": "Rail-Flow obtuvo financiación para ampliar el desarrollo de su plataforma de transporte ferroviario de mercancías y su actividad internacional.",
+    "claves": [
+      "Ronda de 12,5 millones de euros.",
+      "Anuncio realizado el 3 de diciembre de 2025.",
+      "Trill Impact y Bonsai Partners lideraron la ronda."
+    ],
+    "contenido": [
+      "Rail-Flow anunció el 3 de diciembre de 2025 el cierre de una ronda de financiación de serie A de 12,5 millones de euros. La empresa, con sede en Fráncfort, desarrolla una plataforma de gestión del transporte ferroviario de mercancías y la logística intermodal.",
+      "La operación estuvo liderada por Trill Impact y Bonsai Partners. Según la comunicación de la compañía, la financiación permitiría ampliar su actividad internacional y continuar desarrollando funcionalidades relacionadas con la inteligencia artificial.",
+      "El transporte ferroviario de mercancías puede formar parte de un recorrido que también incluye desplazamientos por carretera o conexiones portuarias. Coordinar esos tramos exige compartir información sobre horarios, capacidad y estado de los envíos. Una plataforma logística puede facilitar la organización de dichos datos y la comunicación entre empresas que intervienen en una misma operación.",
+      "La digitalización de estas actividades plantea el reto de integrar sistemas que pueden utilizar formatos y procedimientos diferentes. La expansión internacional de una herramienta requiere considerar las características de los operadores y mercados en los que se implanta. Las funcionalidades relacionadas con IA forman parte del plan anunciado por Rail-Flow, pero su utilidad comercial dependerá de su integración efectiva en los procesos de trabajo y de los resultados que ofrezcan.",
+      "El transporte intermodal combina diferentes medios para trasladar mercancías a lo largo de una cadena logística. Las plataformas digitales pueden ayudar a centralizar información, coordinar operaciones y facilitar el intercambio de datos entre empresas participantes.",
+      "El anuncio constituye un paso en la expansión de Rail-Flow. La financiación obtenida respalda sus planes empresariales, pero no permite afirmar de antemano qué resultados comerciales alcanzará ni cómo evolucionará el sector."
+    ],
+    "imagen": {
+      "ruta": "assets/images/rail-flow.jpg",
+      "alt": "Tren de mercancías con contenedores en El Paso, Texas",
+      "credito": "Insightwm / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cargo_Train_Containers_at_El_Paso_Station.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-03",
+    "prioridad": 3,
+    "etiquetas": [
+      "Logística",
+      "Ferrocarril",
+      "Financiación"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Rail-Flow",
+        "url": "https://www.rail-flow.com/news/successful-financing-round-for-rail-flow-7k3m2"
+      },
+      {
+        "nombre": "Rail-Flow — noticias",
+        "url": "https://rail-flow.com/news"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "categoria": "startups",
+    "titulo": "Spark Cleantech anuncia financiación de 30 millones de euros",
+    "subtitulo": "La empresa francesa busca ampliar su actividad en tecnologías industriales.",
+    "resumen": "Spark Cleantech anunció una ronda que incluye 17 millones de euros de capital y se orienta a la descarbonización de la industria.",
+    "claves": [
+      "Financiación total anunciada: 30 millones de euros.",
+      "Incluye 17 millones de euros de capital.",
+      "Anuncio realizado el 4 de diciembre de 2025."
+    ],
+    "contenido": [
+      "La empresa francesa Spark Cleantech anunció el 4 de diciembre de 2025 una financiación de 30 millones de euros, que incluía 17 millones de euros en capital. La operación fue encabezada por 360 Capital y Taranis, con la participación de otros inversores.",
+      "La compañía desarrolla tecnologías destinadas a reducir la huella de carbono de procesos industriales. La financiación respaldaría la ampliación de su actividad, el desarrollo de una primera unidad comercial y la contratación de nuevos profesionales.",
+      "El desarrollo de nuevas soluciones industriales suele requerir una transición entre las primeras pruebas y una implantación a escala comercial. Durante ese proceso deben evaluarse la fiabilidad, la compatibilidad con instalaciones existentes y los costes de funcionamiento. Los resultados obtenidos en una fase de validación no garantizan automáticamente que el mismo rendimiento se mantenga en todas las condiciones industriales.",
+      "La cifra total de financiación anunciada por Spark Cleantech incluye una parte identificada como capital. Conviene distinguir las diferentes modalidades de recursos, pues no todas tienen las mismas condiciones ni implican la misma participación en la propiedad de una empresa. El objetivo comercial comunicado por la compañía debe entenderse en relación con esas necesidades de desarrollo y con las etapas pendientes antes de que una solución llegue al mercado.",
+      "La descarbonización industrial plantea desafíos económicos y tecnológicos porque determinados sectores necesitan grandes cantidades de energía. Las empresas que desarrollan soluciones en este ámbito deben superar fases de investigación, validación y adaptación a las necesidades de sus clientes.",
+      "Según su comunicado, Spark Cleantech aspiraba a comercializar una primera unidad a finales de 2027. Este calendario representaba un objetivo empresarial anunciado en 2025, no una confirmación de que la instalación ya estuviera en funcionamiento."
+    ],
+    "imagen": {
+      "ruta": "assets/images/spark-industria.jpg",
+      "alt": "Instalaciones industriales de Outokumpu en Tornio, Finlandia",
+      "credito": "Methem / Wikimedia Commons (encuadre adaptado en las tarjetas)",
+      "licencia": "CC BY 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/3.0/",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Outokumpu_mills_in_Tornio_May2009.jpg",
+      "tipo": "Fotografía de archivo ilustrativa"
+    },
+    "autor": "Redacción Horizonte",
+    "fecha": "2025-12-04",
+    "prioridad": 3,
+    "etiquetas": [
+      "Industria",
+      "Energía",
+      "Financiación"
+    ],
+    "fuentes": [
+      {
+        "nombre": "Comunicado de Spark Cleantech — StoriesOut",
+        "url": "https://storiesout.com/en/press-releases/spark-cleantech-announces-a-e30-million-series-a-funding-round/"
+      },
+      {
+        "nombre": "CentraleSupélec",
+        "url": "https://www.centralesupelec.fr/actualites/la-startup-spark-cleantech-issue-de-centralesupelec-leve-30-meu-et-accelere-la"
       }
     ]
   }

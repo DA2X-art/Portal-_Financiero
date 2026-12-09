@@ -1,0 +1,95 @@
+/* Cabecera y controles */
+.favoritos-descripcion,
+#favoritos-contador,
+#mensaje-favoritos {
+  color: var(--color-secundario);
+}
+.favoritos-descripcion {
+  font-size: 16px;
+}
+#favoritos-contador {
+  font-size: 14px;
+}
+.favoritos-controles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+#favoritos-filtro,
+#vaciar-favoritos {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+#vaciar-favoritos {
+  color: var(--color-negativo);
+}
+#vaciar-favoritos:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#mensaje-favoritos {
+  padding: 20px 0;
+}
+#mensaje-favoritos:empty {
+  display: none;
+}
+#explorar-noticias {
+  color: var(--color-acento);
+  text-decoration: underline;
+}
+
+/* Tarjetas horizontales */
+#pagina-favoritos .tarjeta-noticia,
+#pagina-favoritos #noticias-grid .tarjeta-noticia > a {
+  flex-direction: row;
+  align-items: center;
+}
+#pagina-favoritos #noticias-grid .tarjeta-noticia > a,
+#pagina-favoritos .noticia-contenido {
+  min-width: 0;
+}
+#pagina-favoritos #noticias-grid .noticia-imagen,
+#pagina-favoritos #noticias-grid .imagen-pendiente {
+  width: 200px;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+}
+#pagina-favoritos #noticias-grid .noticia-titulo {
+  font-size: 21px;
+}
+#pagina-favoritos #noticias-grid .noticia-meta {
+  flex-direction: column;
+  margin-top: 0;
+  padding: 16px;
+}
+#pagina-favoritos .boton-favorito {
+  margin-left: 0;
+}
+
+/* Móvil */
+@media (max-width: 767px) {
+  #pagina-favoritos .tarjeta-noticia {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #pagina-favoritos #noticias-grid .noticia-imagen,
+  #pagina-favoritos #noticias-grid .imagen-pendiente {
+    width: 120px;
+    aspect-ratio: 1 / 1;
+  }
+  #pagina-favoritos #noticias-grid .noticia-titulo {
+    font-size: 17px;
+  }
+  #pagina-favoritos #noticias-grid .noticia-meta {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  #pagina-favoritos .noticia-resumen {
+    display: none;
+  }
+}
