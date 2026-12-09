@@ -1,182 +1,106 @@
-// 1. COMPONENTES COMPARTIDOS
 
-function cargarCabecera() {
-  //Busca en el HTML la etiqueta que tiene el id="site-header" y le mete dentro todo el código HTML que va entre paréntesis.
-  $('#site-header').html(`
-        <div class="cabecera-superior">
-            <div class="container cabecera-contenido">
+// 1. Mostrar la fecha actual
 
-                <!-- Logotipo -->
-                <a href="index.html" class="marca">
-                    <span class="monograma">H</span>
+const fecha = new Date();
 
-                    <div>
-                        <span class="marca-nombre">Horizonte</span>
-                        <span class="marca-eslogan">
-                            La actualidad financiera, sin ruido
-                        </span>
-                    </div>
-                </a>
+document.getElementById("fecha-actual").textContent =
+    fecha.toLocaleDateString("es-ES", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
 
-                <!-- Buscador -->
-                <form class="buscador" role="search"
-                      action="listado.html" method="get">
 
-                    <input type="search"
-                           name="q"
-                           aria-label="Buscar noticias"
-                           placeholder="Buscar noticias..."
-                           required>
+// 2. Menú responsive
 
-                    <button type="submit" aria-label="Buscar">
-                        <svg width="20" height="20"
-                             viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor"
-                             stroke-width="1.8"
-                             aria-hidden="true">
-                            <circle cx="10.5" cy="10.5" r="6.5"/>
-                            <path d="m16 16 5 5"/>
-                        </svg>
-                    </button>
-                </form>
+const botonMenu = document.getElementById("boton-menu");
+const menu = document.getElementById("menu-principal");
 
-                <!-- Favoritos -->
-                <a href="favoritos.html"
-                   class="boton-icono"
-                   title="Noticias guardadas"
-                   aria-label="Noticias guardadas">
+botonMenu.addEventListener("click", function () {
 
-                    <svg width="20" height="20"
-                         viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         aria-hidden="true">
-                        <path d="M6 3h12v18l-6-4-6 4z"/>
-                    </svg>
-                </a>
+    menu.classList.toggle("menu-abierto");
 
-                <!-- Modo oscuro -->
-                <button id="boton-tema"
-                        class="boton-icono"
-                        type="button"
-                        aria-label="Activar modo oscuro">
-
-                    <svg width="20" height="20"
-                         viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         aria-hidden="true">
-                        <path d="M20 15.5A9 9 0 0 1
-                                 8.5 4 9 9 0 1 0 20 15.5Z"/>
-                    </svg>
-                </button>
-
-                <!-- Menú móvil -->
-                <button id="boton-menu"
-                        class="boton-icono d-lg-none"
-                        type="button"
-                        aria-label="Abrir menú"
-                        aria-controls="menu-principal"
-                        aria-expanded="false">
-                    <svg width="22" height="22"
-                         viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="2"
-                         aria-hidden="true">
-                        <path d="M3 6h18M3 12h18M3 18h18"/>
-                    </svg>
-                </button>
-
-            </div>
-        </div>
-
-        <!-- Navegación -->
-        <nav class="navegacion" id="menu-principal"
-             aria-label="Navegación principal">
-
-            <div class="container navegacion-contenido">
-
-                <ul class="menu-categorias">
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="listado.html?categoria=mercados">Mercados</a></li>
-                    <li><a href="listado.html?categoria=economia">Economía</a></li>
-                    <li><a href="listado.html?categoria=geopolitica">Geopolítica</a></li>
-                    <li><a href="listado.html?categoria=tecnologia">Tecnología e IA</a></li>
-                    <li><a href="listado.html?categoria=startups">Startups</a></li>
-                    <li><a href="para-ti.html">Para ti</a></li>
-                </ul>
-
-                <span id="fecha-actual"></span>
-
-            </div>
-        </nav>
-    `);
-}
-
-// 2. FECHA ACTUAL
-
-function mostrarFecha() {
-  //Saca la fecha de hoy del sistema y la guarda en la variable fecha
-  const fecha = new Date().toLocaleDateString('es-ES', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
-
-  $('#fecha-actual').text(fecha);
-}
-
-// 3. NAVEGACIÓN ACTIVA
-
-function marcarPaginaActiva() {
-  //Mira la URL para sacar el nombre de la página actual, o pone index.html si estás en el inicio.
-  const pagina = window.location.pathname.split('/').pop() || 'index.html';
-  //Junta el nombre de la página y la categoría de la URL en uno solo.
-  const rutaActual = pagina + window.location.search;
-
-  $('.menu-categorias a').each(function () {
-    // Lee lo que hay dentro de href y comprueba si coincide con la página en la que estamos
-    if ($(this).attr('href') === rutaActual) {
-      $(this).addClass('activo');
-      // leo el atributo y le anado page
-      $(this).attr('aria-current', 'page');
+    if (menu.classList.contains("menu-abierto")) {
+        botonMenu.setAttribute("aria-expanded", "true");
+        botonMenu.setAttribute("aria-label", "Cerrar menú");
+    } else {
+        botonMenu.setAttribute("aria-expanded", "false");
+        botonMenu.setAttribute("aria-label", "Abrir menú");
     }
-  });
+
+});
+
+
+// 3. Reducir la cabecera al hacer scroll
+
+const cabecera = document.getElementById("site-header");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 120) {
+        cabecera.classList.add("cabecera-compacta");
+    }
+
+    if (window.scrollY < 40) {
+        cabecera.classList.remove("cabecera-compacta");
+    }
+
+});
+
+
+// 4. Modo claro y oscuro
+
+const botonTema = document.getElementById("boton-tema");
+const iconoLuna = document.getElementById("icono-luna");
+const iconoSol = document.getElementById("icono-sol");
+
+function aplicarTema(tema) {
+
+    if (tema === "oscuro") {
+
+        document.body.classList.add("modo-oscuro");
+
+        iconoLuna.hidden = true;
+        iconoSol.hidden = false;
+
+        botonTema.setAttribute("aria-label", "Activar modo claro");
+
+    } else {
+
+        document.body.classList.remove("modo-oscuro");
+
+        iconoLuna.hidden = false;
+        iconoSol.hidden = true;
+
+        botonTema.setAttribute("aria-label", "Activar modo oscuro");
+
+    }
+
 }
 
-// 4. EVENTOS DE LA CABECERA
 
-function eventosCabecera() {
-  // Menú responsive
-  $('#boton-menu').on('click', function () {
-    const abierto = $('#menu-principal')
-      // Le añade la clase CSS 'activo' para destacarlo visualmente
-      .toggleClass('menu-abierto')
-      // Comprueba si al final tiene la clase 'menu-abierto' y guarda true o false
-      .hasClass('menu-abierto');
+// 5. Recuperar el tema guardado
 
-    $(this).attr('aria-expanded', abierto);
-    $(this).attr('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
-  });
+const temaGuardado = localStorage.getItem("horizonte_tema");
 
-  // Reducir la cabecera al hacer scroll
-  function actualizarCabecera() {
-    $('#site-header').toggleClass(
-      'cabecera-compacta',
-      // Comprueba si has bajado más de 80 píxeles
-      $(window).scrollTop() > 80
-    );
-  }
-  // realiza actualizarCabecera cada vez que mueves el scroll
-  $(window).on('scroll', actualizarCabecera);
-  actualizarCabecera();
-}
+aplicarTema(temaGuardado);
 
-// 5. INICIALIZACIÓN  DE FUNCIONES
-$(document).ready(function () {
-  cargarCabecera();
-  mostrarFecha();
-  marcarPaginaActiva();
-  eventosCabecera();
+
+// 6. Cambiar y guardar el tema
+
+botonTema.addEventListener("click", function () {
+
+    if (document.body.classList.contains("modo-oscuro")) {
+
+        aplicarTema("claro");
+        localStorage.setItem("horizonte_tema", "claro");
+
+    } else {
+
+        aplicarTema("oscuro");
+        localStorage.setItem("horizonte_tema", "oscuro");
+
+    }
+
 });

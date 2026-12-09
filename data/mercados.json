@@ -1,0 +1,47 @@
+
+{
+  "tipoDatos": "historicos",
+  "fecha": "2025-12-05",
+  "indicadores": [
+    {
+      "id": "sp500",
+      "nombre": "S&P 500",
+      "valor": 6870.40,
+      "variacion": 0.19,
+      "unidad": "puntos",
+      "decimales": 2,
+      "historico": [6812.63, 6829.37, 6849.72, 6857.12, 6870.40],
+      "fuente": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "id": "nasdaq",
+      "nombre": "Nasdaq 100",
+      "valor": 25692.05,
+      "variacion": 0.43,
+      "unidad": "puntos",
+      "decimales": 2,
+      "historico": [25342.85, 25555.86, 25606.54, 25581.70, 25692.05],
+      "fuente": "https://fred.stlouisfed.org/series/NASDAQ100"
+    },
+    {
+      "id": "eurusd",
+      "nombre": "EUR/USD",
+      "valor": 1.1635,
+      "variacion": -0.21,
+      "unidad": "USD",
+      "decimales": 4,
+      "historico": [1.1623, 1.1596, 1.1660, 1.1659, 1.1635],
+      "fuente": "https://fred.stlouisfed.org/series/DEXUSEU"
+    },
+    {
+      "id": "brent",
+      "nombre": "Petróleo Brent",
+      "valor": 64.42,
+      "variacion": 0.42,
+      "unidad": "USD/barril",
+      "decimales": 2,
+      "historico": [64.22, 63.37, 63.75, 64.15, 64.42],
+      "fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    }
+  ]
+}

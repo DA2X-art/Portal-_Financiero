@@ -1,0 +1,28 @@
+
+[
+  {
+    "id": "mercados",
+    "nombre": "Mercados",
+    "descripcion": "Actualidad de los mercados financieros."
+  },
+  {
+    "id": "economia",
+    "nombre": "Economía",
+    "descripcion": "Inflación, empleo y crecimiento económico."
+  },
+  {
+    "id": "geopolitica",
+    "nombre": "Geopolítica",
+    "descripcion": "Acontecimientos internacionales y sus efectos económicos."
+  },
+  {
+    "id": "tecnologia",
+    "nombre": "Tecnología e IA",
+    "descripcion": "Innovación tecnológica e inteligencia artificial."
+  },
+  {
+    "id": "startups",
+    "nombre": "Startups",
+    "descripcion": "Empresas emergentes y emprendimiento."
+  }
+]

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Horizonte — La actualidad financiera, sin ruido</title>
+
+    <link rel="icon" href="assets/favicon.svg" />
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="librerias/bootstrap.min.css" />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Librerías -->
+    <script src="librerias/jquery.min.js" defer></script>
+    <script src="librerias/bootstrap.bundle.min.js" defer></script>
+
+    <!-- JavaScript propio -->
+    <script src="js/main.js" defer></script>
+    <script src="js/noticias.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Cabecera -->
+    <header id="site-header">
+      <div class="cabecera-superior">
+        <div class="container cabecera-contenido">
+          <!-- Logotipo -->
+          <a href="index.html" class="marca">
+            <span class="monograma">H</span>
+
+            <div>
+              <span class="marca-nombre">Horizonte</span>
+              <span class="marca-eslogan">
+                La actualidad financiera, sin ruido
+              </span>
+            </div>
+          </a>
+
+          <!-- Buscador -->
+          <form
+            class="buscador"
+            action="listado.html"
+            method="get"
+            role="search"
+          >
+            <input
+              type="search"
+              name="q"
+              placeholder="Buscar noticias..."
+              aria-label="Buscar noticias"
+              autocomplete="off"
+              required
+            />
+
+            <button type="submit" aria-label="Buscar">
+              <img src="assets/icons/buscar.svg" alt="" />
+            </button>
+
+            <!-- Resultados instantáneos -->
+            <div id="resultados-busqueda" hidden></div>
+          </form>
+
+          <!-- Favoritos -->
+          <a
+            href="favoritos.html"
+            class="boton-icono acceso-favoritos"
+            aria-label="Noticias guardadas"
+          >
+            <img src="assets/icons/favorito.svg" alt="" />
+
+            <span id="contador-favoritos" hidden>0</span>
+          </a>
+
+          <!-- Modo oscuro -->
+          <button
+            id="boton-tema"
+            class="boton-icono"
+            type="button"
+            aria-label="Activar modo oscuro"
+          >
+            <img id="icono-luna" src="assets/icons/luna.svg" alt="" />
+
+            <img id="icono-sol" src="assets/icons/sol.svg" alt="" hidden />
+          </button>
+
+          <!-- Menú móvil -->
+          <button
+            id="boton-menu"
+            class="boton-icono d-lg-none"
+            type="button"
+            aria-label="Abrir menú"
+            aria-controls="menu-principal"
+            aria-expanded="false"
+          >
+            <img src="assets/icons/menu.svg" alt="" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú de navegación -->
+      <nav
+        class="navegacion"
+        id="menu-principal"
+        aria-label="Navegación principal"
+      >
+        <div class="container navegacion-contenido">
+          <ul class="menu-categorias">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="listado.html?categoria=mercados">Mercados</a></li>
+            <li><a href="listado.html?categoria=economia">Economía</a></li>
+            <li>
+              <a href="listado.html?categoria=geopolitica">Geopolítica</a>
+            </li>
+            <li>
+              <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
+            </li>
+            <li><a href="listado.html?categoria=startups">Startups</a></li>
+            <li><a href="para-ti.html">Para ti</a></li>
+          </ul>
+
+          <span id="fecha-actual"></span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-4">
+      <!-- Mensaje de error -->
+      <p id="error-noticia"></p>
+
+      <!-- Noticia individual -->
+      <article id="noticia-detalle" hidden>
+        <!-- Ruta de navegación -->
+        <nav class="ruta-noticia" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <a id="articulo-categoria-enlace"></a>
+          <span>/</span>
+          <span>Noticia</span>
+        </nav>
+
+        <!-- Cabecera de la noticia -->
+        <div class="articulo-cabecera">
+          <span id="articulo-categoria"></span>
+
+          <h1 id="articulo-titulo"></h1>
+
+          <p id="articulo-subtitulo"></p>
+
+          <div class="articulo-meta">
+            <span id="articulo-autor"></span>
+            <time id="articulo-fecha"></time>
+
+            <div id="articulo-favorito"></div>
+          </div>
+        </div>
+
+        <!-- Contenido y panel lateral -->
+        <div class="articulo-distribucion">
+          <!-- Contenido principal -->
+          <div class="articulo-cuerpo">
+            <figure>
+              <img id="articulo-imagen" alt="" />
+              <figcaption id="articulo-credito"></figcaption>
+            </figure>
+
+            <div id="articulo-texto"></div>
+          </div>
+
+          <!-- Resumen -->
+          <aside class="articulo-resumen panel-articulo">
+            <h2>En resumen</h2>
+
+            <ul id="articulo-claves"></ul>
+          </aside>
+
+          <!-- Fuentes originales -->
+          <aside class="articulo-fuentes panel-articulo">
+            <h2>Fuentes originales</h2>
+
+            <ul id="articulo-fuentes-lista"></ul>
+          </aside>
+        </div>
+      </article>
+
+      <!-- Noticias relacionadas -->
+      <section id="noticias-relacionadas" hidden>
+        <h2>Noticias relacionadas</h2>
+
+        <div id="noticias-grid" class="row g-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="site-footer">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Identidad de Horizonte -->
+          <div class="col-12 col-md-5">
+            <a href="index.html">
+              <img
+                src="assets/logo.svg"
+                class="footer-logo"
+                alt="Horizonte. La actualidad financiera, sin ruido"
+              />
+            </a>
+
+            <p class="footer-descripcion">
+              Información económica clara, concisa y accesible.
+            </p>
+          </div>
+
+          <!-- Secciones -->
+          <div class="col-12 col-md-4">
+            <h2 class="footer-titulo">Secciones</h2>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <a href="listado.html?categoria=mercados">Mercados</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=economia">Economía</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=geopolitica">Geopolítica</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
+              </div>
+
+              <div class="col-6">
+                <a href="listado.html?categoria=startups">Startups</a>
+              </div>
+
+              <div class="col-6">
+                <a href="para-ti.html">Para ti</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principios -->
+          <div class="col-12 col-md-3">
+            <h2 class="footer-titulo">Principios</h2>
+
+            <ul class="footer-principios">
+              <li>Sin publicidad</li>
+              <li>Fuentes originales citadas</li>
+              <li>Lectura clara y accesible</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Parte inferior -->
+        <div class="footer-inferior">
+          <span>© 2026 Horizonte</span>
+
+          <span>Proyecto académico · Ingeniería Web I</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
