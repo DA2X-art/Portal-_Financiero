@@ -1,51 +1,50 @@
-// noticias.js: carga de datos, tarjetas, portada, noticia individual y listados por categoría.
-// Es el archivo "central": los demás (buscador, favoritos, para-ti) usan sus variables y funciones.
-
-// Datos compartidos por todos los archivos
+// Variables globales para almacenar los datos cargados
 let noticias = [];
 let categorias = [];
-
-// Variables de la portada (scroll infinito)
 let ultimasNoticias = [];
+let noticiasListado = [];
+
+//contador de noticias mostradas en la pagina de inicio
 let noticiasMostradas = 0;
 const noticiasPorCarga = 6;
 
-// Variable de las páginas de listado (categorías y búsqueda)
-let noticiasListado = [];
-
-// Se ejecuta cuando la página está lista: arranca la carga de datos
+// cuando la pagina este lista , se cargan las noticias y categorias
 $(document).ready(function () {
   cargarNoticias();
 });
 
-// Escribe un mensaje de error en el sitio que exista en la página actual
+// funcion para mostrar un mensje de error 
 function mostrarErrorCarga(mensaje) {
+  // busca en los id de la pagina y los muestra por mensaje de error
   $(
     '#noticia-principal, #error-noticia, #mensaje-listado, #mensaje-favoritos, #mensaje-para-ti'
   ).text(mensaje);
 }
 
-// Carga primero las categorías y después las noticias (las noticias necesitan las categorías)
+// funcion para cargar las noticias y categorias desde los archivos json
 function cargarNoticias() {
+  //obtiene los datos de categorias y los guarda en el array categorias 
   $.getJSON('data/categorias.json', function (datosCategorias) {
     categorias = datosCategorias;
-
+    // obtine los datos de noticias y los guarda en el array noticias
     $.getJSON('data/noticias.json', function (datosNoticias) {
       noticias = datosNoticias;
       iniciarPagina();
+      // si la carga de noticias falla, muestra un mensaje de error
     }).fail(function () {
       mostrarErrorCarga('No se han podido cargar las noticias.');
     });
+    // si la carga de categorias falla , muestra un mensaje de error
   }).fail(function () {
     mostrarErrorCarga('No se han podido cargar las categorías.');
   });
 }
 
-// Con los datos ya cargados, decide qué página es mirando qué elemento existe en el HTML
+// funcion para iniciar la pagina
 function iniciarPagina() {
   inicializarBuscador();
   inicializarFavoritos();
-
+  // condicion anida para saber en que pagina se encuentra y llamar a la funcion correspondiente
   if ($('#pagina-para-ti').length > 0) {
     inicializarParaTi();
   } else if ($('#pagina-favoritos').length > 0) {
@@ -59,20 +58,22 @@ function iniciarPagina() {
   }
 }
 
-// Funciones de comparación para ordenar con sort()
+// funciones de ordenamiento de noticias
 function ordenarPorFechaReciente(a, b) {
+  // Compara las fechas en formato YYYY-MM-DD para ordenarlas de más reciente a más antigua
   return b.fecha.localeCompare(a.fecha);
 }
 
+// funcion para ordenar por fecha antigua
 function ordenarPorFechaAntigua(a, b) {
   return a.fecha.localeCompare(b.fecha);
 }
-
+//funcion para ordenar por titulo de noticia
 function ordenarPorTitulo(a, b) {
   return a.titulo.localeCompare(b.titulo, 'es');
 }
 
-// Devuelve el nombre de una categoría a partir de su id (si no existe, devuelve el propio id)
+//funcion para obtener el nombre de la categoria a partir del id
 function obtenerCategoria(id) {
   for (let i = 0; i < categorias.length; i++) {
     if (categorias[i].id === id) {
@@ -82,7 +83,7 @@ function obtenerCategoria(id) {
   return id;
 }
 
-// Devuelve la noticia con ese id, o null si no existe
+// funcion para buscar una noticia por su id
 function buscarNoticiaPorId(id) {
   for (let i = 0; i < noticias.length; i++) {
     if (noticias[i].id === id) {
@@ -92,19 +93,21 @@ function buscarNoticiaPorId(id) {
   return null;
 }
 
-// Mete la tarjeta de una noticia dentro de una columna de Bootstrap en #noticias-grid
+// funcion para agregar una tarjeta de noticia al grid de noticias
 function agregarTarjetaAlGrid(noticia, clasesColumna) {
+  // crear un div con las clases de columna
   const columna = $('<div>').addClass(clasesColumna);
   columna.append(crearTarjeta(noticia, false));
   $('#noticias-grid').append(columna);
 }
 
-// Crea la tarjeta de una noticia; la principal de la portada lleva además las "claves"
+// funcion para crear una tarjeta de noticia 
 function crearTarjeta(noticia, esPrincipal) {
   const tarjeta = $('<article>').addClass('tarjeta-noticia');
+  // Crear un enlace que envuelva toda la tarjeta y lleve a la noticia individual 
   const enlace = $('<a>').attr('href', 'noticia.html?id=' + noticia.id);
 
-  // Imagen (o un aviso si todavía no hay fotografía)
+  //condicion para mostrar la imagen de la noticia si existe, si no, muestra un mensaje de "Fotografía pendiente"
   if (noticia.imagen.ruta !== '') {
     const imagen = $('<img>')
       .attr('src', noticia.imagen.ruta)
@@ -118,7 +121,7 @@ function crearTarjeta(noticia, esPrincipal) {
     enlace.append(imagenPendiente);
   }
 
-  // Texto de la tarjeta
+  // contenido de la tarjeta: categoría, título y resumen
   const contenido = $('<div>').addClass('noticia-contenido');
   const categoria = $('<span>')
     .addClass('noticia-categoria')
@@ -127,12 +130,12 @@ function crearTarjeta(noticia, esPrincipal) {
   const resumen = $('<p>').addClass('noticia-resumen').text(noticia.resumen);
   contenido.append(categoria, titulo, resumen);
 
-  // Solo la noticia principal muestra la lista de claves
+  // condicion para mostrar las claves de la noticia solo si es la noticia principal
   if (esPrincipal) {
     const claves = $('<div>').addClass('noticia-claves');
     const tituloClaves = $('<h3>').text('Claves de la noticia');
     const lista = $('<ul>');
-
+  // bucle para agregar cada clave de la noticia a la lista
     for (let i = 0; i < noticia.claves.length; i++) {
       lista.append($('<li>').text(noticia.claves[i]));
     }
@@ -141,7 +144,7 @@ function crearTarjeta(noticia, esPrincipal) {
     contenido.append(claves);
   }
 
-  // Pie de la tarjeta: autor (solo principal), fecha y botón de favoritos
+  // informacion de la noticia: autor, fecha y botón de favorito
   const informacion = $('<div>').addClass('noticia-meta');
 
   if (esPrincipal) {
@@ -150,7 +153,7 @@ function crearTarjeta(noticia, esPrincipal) {
     );
   }
 
-  // La fecha viene como 2025-12-05 y se muestra como 05/12/2025
+  // convierte la fecha de formato YYYY-MM-DD a DD/MM/YYYY para mostrarla en español
   const fechaEspanola = noticia.fecha.split('-').reverse().join('/');
   informacion.append($('<span>').addClass('noticia-fecha').text(fechaEspanola));
   informacion.append(crearBotonFavorito(noticia));
@@ -161,13 +164,12 @@ function crearTarjeta(noticia, esPrincipal) {
   return tarjeta;
 }
 
-// ---------- PORTADA (index.html) ----------
+//PORTADA (index.html)
 
-// Reparte las noticias según su prioridad: 1 = principal, 2 = secundarias, resto = últimas
+// funcion para mostrar la portada de la pagina, mostrando la noticia principal, las noticias secundarias y las ultimas noticias
 function mostrarPortada() {
   for (let i = 0; i < noticias.length; i++) {
     const noticia = noticias[i];
-
     if (noticia.prioridad === 1) {
       $('#noticia-principal').append(crearTarjeta(noticia, true));
     } else if (noticia.prioridad === 2) {
@@ -176,16 +178,17 @@ function mostrarPortada() {
       ultimasNoticias.push(noticia);
     }
   }
-
+  // Ordena las últimas noticias por fecha reciente antes de mostrarlas
   ultimasNoticias.sort(ordenarPorFechaReciente);
 
   mostrarUltimasNoticias();
   activarCargaAutomatica();
 }
 
-// Añade 6 noticias más al final de la lista de últimas noticias
+// funcion para mostrar las ultimas noticias en la portada, cargando un numero limitado de noticias por cada carga
 function mostrarUltimasNoticias() {
   let fin = noticiasMostradas + noticiasPorCarga;
+  // condicion para que no se pase del limite de noticias disponibles
   if (fin > ultimasNoticias.length) {
     fin = ultimasNoticias.length;
   }
@@ -203,10 +206,10 @@ function mostrarUltimasNoticias() {
   }
 }
 
-// Scroll infinito: IntersectionObserver avisa cuando el centinela entra en pantalla
-// (jQuery no tiene equivalente, por eso aquí se usa JavaScript puro)
+// funcion para activar la carga automatica de noticias cuando el usuario llega al final de la pagina
 function activarCargaAutomatica() {
   const centinela = document.getElementById('scroll-sentinel');
+  //
 
   const observador = new IntersectionObserver(function (entradas) {
     if (entradas[0].isIntersecting) {
