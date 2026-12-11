@@ -1,11 +1,11 @@
-// favoritos.js: guardar noticias en localStorage, botones, contador y página de favoritos.
-
+// Array de noticias guardadas. Cada objeto contiene el ID de una noticia.
 let favoritos = [];
 
-// Lee los favoritos guardados en el navegador
+// Recuperamos los favoritos almacenados en el navegador.
 function cargarFavoritos() {
   const datos = localStorage.getItem('horizonte_favoritos');
 
+  // JSON.parse convierte el texto guardado en un array de JavaScript.
   if (datos !== null) {
     favoritos = JSON.parse(datos);
   }
@@ -13,68 +13,70 @@ function cargarFavoritos() {
   actualizarContadorFavoritos();
 }
 
-// Devuelve en qué posición está la noticia dentro de favoritos (-1 si no está)
+// Buscamos la posición de una noticia en el array de favoritos.
 function posicionFavorito(id) {
   for (let i = 0; i < favoritos.length; i++) {
     if (favoritos[i].id === id) {
       return i;
     }
   }
+
+  // -1 indica que la noticia todavía no está guardada.
   return -1;
 }
 
-// Actualiza el número de la cabecera y su etiqueta de accesibilidad
+// Actualizamos el contador de favoritos de la cabecera.
 function actualizarContadorFavoritos() {
-  const hayFavoritos = favoritos.length > 0;
-
   $('#contador-favoritos').text(favoritos.length);
-  $('#contador-favoritos').prop('hidden', !hayFavoritos);
-  $('.acceso-favoritos').attr(
-    'aria-label',
-    'Noticias guardadas: ' + favoritos.length
-  );
+
+  // Ocultamos el contador cuando no hay favoritos.
+  $('#contador-favoritos').prop('hidden', favoritos.length === 0);
 }
 
-// Si la noticia ya era favorita se quita; si no, se añade al principio
+// Añadimos o quitamos una noticia según esté guardada o no.
 function cambiarFavorito(id) {
   const posicion = posicionFavorito(id);
 
   if (posicion === -1) {
-    favoritos.unshift({ id: id, fechaGuardado: new Date().toISOString() });
+    // unshift añade el favorito al principio del array.
+    favoritos.unshift({ id: id });
   } else {
+    // splice elimina un elemento desde la posición encontrada.
     favoritos.splice(posicion, 1);
   }
 
   guardarFavoritos();
 }
 
-// Guarda en localStorage y refresca todo lo que depende de los favoritos
+// Guardamos los cambios y actualizamos la página.
 function guardarFavoritos() {
+  // localStorage guarda texto, por eso convertimos el array a JSON.
   localStorage.setItem('horizonte_favoritos', JSON.stringify(favoritos));
+
   actualizarContadorFavoritos();
 
-  // Repinta todos los botones que haya en la página
-  $('.boton-favorito').each(function () {
-    actualizarBotonFavorito($(this));
-  });
-
-  // Si estamos en la página de favoritos, se vuelve a dibujar la lista
   if ($('#pagina-favoritos').length > 0) {
+    // En favoritos reconstruimos la lista con los datos actualizados.
     pintarFavoritos();
+  } else {
+    // En las demás páginas actualizamos los botones ya creados.
+    $('.boton-favorito').each(function () {
+      actualizarBotonFavorito($(this));
+    });
   }
 }
 
-// Crea el botón de corazón de una noticia (lo usan las tarjetas y el artículo)
+// Creamos el botón que aparece en las tarjetas y los artículos.
 function crearBotonFavorito(noticia) {
+  // data-id guarda el ID para identificar la noticia al pulsar el botón.
   const boton = $('<button>')
     .attr('type', 'button')
     .attr('data-id', noticia.id)
-    .attr('aria-label', 'Guardar en favoritos: ' + noticia.titulo)
     .addClass('boton-favorito');
 
   const icono = $('<img>')
     .attr('src', 'assets/icons/favorito.svg')
-    .attr('alt', '');
+    .attr('alt', 'Favoritos');
 
   boton.append(icono);
   actualizarBotonFavorito(boton);
@@ -82,33 +84,38 @@ function crearBotonFavorito(noticia) {
   return boton;
 }
 
-// Cambia el aspecto del botón según la noticia esté guardada o no
+// Cambiamos el aspecto del botón según el estado del favorito.
 function actualizarBotonFavorito(boton) {
   const id = Number(boton.attr('data-id'));
 
+  // CSS utiliza la clase guardado para destacar el botón.
   if (posicionFavorito(id) !== -1) {
     boton.addClass('guardado');
     boton.attr('title', 'Quitar de favoritos');
-    boton.attr('aria-pressed', 'true');
   } else {
     boton.removeClass('guardado');
     boton.attr('title', 'Guardar noticia');
-    boton.attr('aria-pressed', 'false');
   }
 }
 
-// Carga los favoritos y escucha los clics en cualquier botón .boton-favorito
-// (se delega en document porque los botones se crean dinámicamente)
+// Activamos los favoritos después de cargar las noticias del JSON.
 function inicializarFavoritos() {
   cargarFavoritos();
 
+  // Escuchamos los clics desde document porque los botones
+  // se generan dinámicamente y no existen al cargar el HTML.
   $(document).on('click', '.boton-favorito', function () {
+    // this representa el botón pulsado.
+    // Number convierte el ID del atributo en un número.
     const id = Number($(this).attr('data-id'));
+
     cambiarFavorito(id);
   });
 }
 
-// Página favoritos.html: rellena el filtro y activa sus botones
+// PÁGINA DE FAVORITOS
+
+// Rellenamos el selector de categorías y activamos sus eventos.
 function mostrarFavoritos() {
   for (let i = 0; i < categorias.length; i++) {
     const opcion = $('<option>')
@@ -120,10 +127,10 @@ function mostrarFavoritos() {
 
   pintarFavoritos();
 
-  $('#favoritos-filtro').on('change', function () {
-    pintarFavoritos();
-  });
+  // Volvemos a mostrar los favoritos al cambiar la categoría.
+  $('#favoritos-filtro').on('change', pintarFavoritos);
 
+  // Pedimos confirmación antes de eliminar todos los favoritos.
   $('#vaciar-favoritos').on('click', function () {
     if (confirm('¿Quieres eliminar todas las noticias guardadas?')) {
       favoritos = [];
@@ -132,31 +139,37 @@ function mostrarFavoritos() {
   });
 }
 
-// Dibuja las tarjetas de las noticias guardadas, aplicando el filtro de categoría
+// Mostramos las noticias guardadas que coinciden con el filtro.
 function pintarFavoritos() {
   const filtro = $('#favoritos-filtro').val();
   let cantidad = 0;
 
+  // Borramos las tarjetas anteriores para evitar duplicados.
   $('#noticias-grid').empty();
   $('#mensaje-favoritos').text('');
   $('#explorar-noticias').prop('hidden', true);
 
-  // Para cada favorito se busca su noticia completa en la lista general
+  // Los favoritos guardan el ID, no el contenido completo.
+  // Recuperamos cada noticia mediante la función de noticias.js.
   for (let i = 0; i < favoritos.length; i++) {
     const noticia = buscarNoticiaPorId(favoritos[i].id);
 
-    if (noticia !== null) {
-      if (filtro === 'todas' || noticia.categoria === filtro) {
-        agregarTarjetaAlGrid(noticia, 'col-12');
-        cantidad++;
-      }
+    // La noticia debe existir y coincidir con la categoría seleccionada,
+    // salvo que el usuario haya seleccionado todas las categorías.
+    if (
+      noticia !== null &&
+      (filtro === 'todas' || noticia.categoria === filtro)
+    ) {
+      agregarTarjetaAlGrid(noticia, 'col-12');
+      cantidad++;
     }
   }
 
+  // Mostramos cuántos favoritos coinciden con el filtro.
   $('#favoritos-contador').text(cantidad + ' noticias guardadas');
   $('#vaciar-favoritos').prop('disabled', favoritos.length === 0);
 
-  // Mensajes cuando no hay nada que mostrar
+  // Avisamos si no hay favoritos o no coinciden con el filtro.
   if (favoritos.length === 0) {
     $('#mensaje-favoritos').text('Todavía no tienes noticias guardadas.');
     $('#explorar-noticias').prop('hidden', false);

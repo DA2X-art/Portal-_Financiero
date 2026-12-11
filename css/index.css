@@ -1,19 +1,24 @@
-/* Banner de mercados */
+/* BANNER DE MERCADOS */
+
 #mercados {
   background-color: #e8eff4;
   border-bottom: 1px solid var(--color-borde);
   padding: 10px 0;
 }
+
 #fecha-mercados {
   font-size: 12px;
   color: var(--color-secundario);
   margin-bottom: 8px;
 }
+
 .mercados-contenido {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
+
+/* Los indicadores se colocan horizontalmente.
+   Ocultamos la barra de desplazamiento sin impedir el scroll. */
 #mercados-lista {
   display: flex;
   flex: 1;
@@ -21,77 +26,79 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
+
 #mercados-lista::-webkit-scrollbar {
   display: none;
 }
 
-/* Indicadores */
+/* INDICADORES FINANCIEROS */
+
+/* Cada indicador tiene un ancho mínimo y no puede encogerse.
+   Esto permite que el banner tenga desplazamiento horizontal. */
 .indicador {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 310px;
+  min-width: 330px;
   flex-shrink: 0;
   padding: 8px 16px;
   border-right: 1px solid var(--color-borde);
   font-size: 13px;
   white-space: nowrap;
 }
+
 .indicador-nombre {
   font-weight: 600;
 }
+
 .indicador-valor {
   color: var(--color-texto);
 }
+
+/* JavaScript asigna una clase según la variación del mercado. */
 .variacion-positiva {
   color: var(--color-positivo);
 }
+
 .variacion-negativa {
   color: var(--color-negativo);
 }
 
-/* Botones */
-.mercados-controles {
-  display: flex;
-  gap: 6px;
-  flex-shrink: 0;
-}
-.mercados-controles button {
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-  border: 1px solid var(--color-borde);
-  border-radius: 4px;
-  padding: 5px 9px;
-  font-size: 13px;
-}
-.mercados-controles button:hover {
-  border-color: var(--color-acento);
-}
+/* Fondo del banner cuando está activado el modo oscuro. */
 html.modo-oscuro #mercados {
   background-color: #172a39;
 }
 
-/* Noticias destacadas */
+/* NOTICIAS DESTACADAS */
+
 #portada h1 {
   font-size: 32px;
   margin-bottom: 24px;
 }
+
+/* Colocamos las noticias secundarias una debajo de otra. */
 #noticias-secundarias {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
+
 #noticias-secundarias .tarjeta-noticia {
   height: auto;
 }
-#noticias-secundarias .noticia-imagen,
-#noticias-secundarias .imagen-pendiente {
+
+/* Las imágenes secundarias tienen un formato más panorámico. */
+#noticias-secundarias .noticia-imagen {
   height: auto;
   aspect-ratio: 2.4 / 1;
 }
+
 #noticias-secundarias .noticia-titulo {
   font-size: 21px;
 }
+
+/* Limitamos el resumen de las noticias secundarias
+   a dos líneas para mantener el tamaño de las tarjetas. */
 #noticias-secundarias .noticia-resumen {
   font-size: 14px;
   display: -webkit-box;
@@ -100,44 +107,56 @@ html.modo-oscuro #mercados {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
 #noticias-secundarias .noticia-contenido {
   padding: 16px;
 }
 
-/* Información adicional de la principal */
+/* CLAVES DE LA NOTICIA PRINCIPAL */
+
 .noticia-claves {
   border-top: 1px solid var(--color-borde);
   padding-top: 16px;
   margin: 20px 0;
 }
+
 .noticia-claves h3 {
   font-family: var(--fuente-texto);
   font-size: 16px;
   font-weight: 600;
   margin-bottom: 12px;
 }
+
 .noticia-claves ul {
   padding-left: 20px;
   margin-bottom: 0;
 }
+
 .noticia-claves li {
   font-size: 14px;
   line-height: 1.6;
   color: var(--color-secundario);
   margin-bottom: 8px;
 }
+
+/* Cambiamos el color de los puntos de la lista. */
 .noticia-claves li::marker {
   color: var(--color-acento);
 }
+
 #noticia-principal .noticia-meta {
   border-top: 1px solid var(--color-borde);
   padding-top: 16px;
 }
 
-/* Últimas noticias */
+/* ÚLTIMAS NOTICIAS */
+
 #ultimas-noticias h2 {
   margin-bottom: 24px;
 }
+
+/* Contenedor del botón Cargar más noticias
+   y del mensaje cuando no quedan noticias disponibles. */
 #scroll-sentinel {
   padding: 24px 0;
   text-align: center;
@@ -145,36 +164,37 @@ html.modo-oscuro #mercados {
   color: var(--color-secundario);
 }
 
-/* Alineación en ordenador */
+/* DISEÑO RESPONSIVE */
+
+/* En ordenador alineamos la noticia principal
+   con las dos noticias secundarias. */
 @media (min-width: 992px) {
   #noticia-principal {
     display: flex;
   }
+
   #portada .tarjeta-noticia {
     width: 100%;
   }
+
   #portada .noticia-contenido {
     display: flex;
     flex-direction: column;
     flex: 1;
   }
+
+  /* Colocamos la información inferior al final de la tarjeta. */
   #portada .noticia-meta {
     margin-top: auto;
   }
+
   #noticias-secundarias .tarjeta-noticia {
     flex: 1;
   }
 }
 
-/* Móvil */
+/* Reducimos el tamaño del título en teléfonos móviles. */
 @media (max-width: 575px) {
-  .mercados-contenido {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .mercados-controles {
-    justify-content: flex-end;
-  }
   #portada h1 {
     font-size: 26px;
   }

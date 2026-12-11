@@ -131,83 +131,34 @@ function dibujarGrafico(canvas, valores, variacion) {
   dibujo.stroke();
 }
 
-// Desplazamiento automático del banner y botones de pausa / anterior / siguiente
+// Desplazamiento automático del banner de mercados.
 function iniciarBannerMercados() {
   const lista = $('#mercados-lista');
-  const listaDOM = lista[0]; // clientWidth solo existe en el elemento DOM
 
-  // Si el usuario prefiere menos animaciones, el banner empieza pausado
-  let pausado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function actualizarBoton() {
-    if (pausado) {
-      $('#mercados-pausa').text('Reanudar');
-    } else {
-      $('#mercados-pausa').text('Pausar');
-    }
+  // Respetamos la preferencia de reducir las animaciones.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
   }
 
-  actualizarBoton();
-
-  // Cada 35 ms se mueve 1 píxel, salvo que haya motivo para parar
+  // Cada 35 milisegundos desplazamos el banner un píxel.
   setInterval(function () {
-    if (pausado) {
-      return;
-    }
-    if (lista.is(':hover')) {
-      return;
-    }
-    if (listaDOM.contains(document.activeElement)) {
+    // Detenemos el movimiento mientras el usuario consulta un indicador.
+    if (lista.is(':hover') || lista.is(':focus-within')) {
       return;
     }
 
-    // Sin bucle preparado (todo cabe en pantalla) no hay nada que desplazar
+    // Si todos los indicadores caben en pantalla, no desplazamos nada.
     if (anchoUnaVuelta === 0) {
       return;
     }
 
-    // Al completar una vuelta se resta su ancho: como la copia es idéntica,
-    // el cambio es invisible y el banner parece infinito
     let posicion = lista.scrollLeft() + 1;
 
+    // Al completar una vuelta, volvemos al principio.
     if (posicion >= anchoUnaVuelta) {
       posicion = posicion - anchoUnaVuelta;
     }
 
     lista.scrollLeft(posicion);
   }, 35);
-
-  // Mueve el banner de forma suave hacia la izquierda (-) o la derecha (+)
-  function moverBanner(cantidad) {
-    pausado = true;
-    actualizarBoton();
-
-    let posicion = lista.scrollLeft();
-
-    // Si vamos a salirnos por la izquierda, saltamos antes a la copia (invisible)
-    if (anchoUnaVuelta > 0 && posicion + cantidad < 0) {
-      posicion = posicion + anchoUnaVuelta;
-      lista.scrollLeft(posicion);
-    }
-
-    lista.stop().animate({ scrollLeft: posicion + cantidad }, 400, function () {
-      // Si al terminar estamos pasados de la primera vuelta, se recoloca sin que se note
-      if (anchoUnaVuelta > 0 && lista.scrollLeft() >= anchoUnaVuelta) {
-        lista.scrollLeft(lista.scrollLeft() - anchoUnaVuelta);
-      }
-    });
-  }
-
-  $('#mercados-pausa').on('click', function () {
-    pausado = !pausado;
-    actualizarBoton();
-  });
-
-  $('#mercados-anterior').on('click', function () {
-    moverBanner(-310);
-  });
-
-  $('#mercados-siguiente').on('click', function () {
-    moverBanner(310);
-  });
 }

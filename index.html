@@ -1,283 +1,220 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Horizonte — La actualidad financiera, sin ruido</title>
-    <meta name="description" content="Actualidad financiera, mercados, economía, geopolítica, tecnología e IA y startups en Horizonte." />
+<head>
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
 
-    <link rel="icon" href="assets/favicon.svg" />
+  <title>Horizonte — La actualidad financiera, sin ruido</title>
+  <meta name="description"
+    content="Actualidad financiera, mercados, economía, geopolítica, tecnología e IA y startups en Horizonte." >
 
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="librerias/bootstrap.min.css" />
+  <link rel="icon" href="assets/favicon.svg" >
 
-    <!-- Estilos personalizados -->
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/tarjetas.css" />
-    <link rel="stylesheet" href="css/index.css" />
-
-    <!-- Librerías -->
-    <script src="librerias/jquery.min.js" defer></script>
-    <script src="librerias/bootstrap.bundle.min.js" defer></script>
-
-    <!-- JavaScript propio -->
-    <script src="js/main.js" defer></script>
-    <script src="js/buscador.js" defer></script>
-    <script src="js/favoritos.js" defer></script>
-    <script src="js/para-ti.js" defer></script>
-    <script src="js/noticias.js" defer></script>
-    <script src="js/mercados.js" defer></script>
-    <script>
-      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
-        document.documentElement.classList.add('modo-oscuro');
-      }
+  <!-- Recuperar el tema guardado antes de cargar los estilos -->
+  <script>
+    if (localStorage.getItem('horizonte_tema') === 'oscuro') {
+      document.documentElement.classList.add('modo-oscuro');
+    }
   </script>
-  </head>
 
-  <body>
-    <a class="visually-hidden-focusable" href="#contenido-principal">
-      Saltar al contenido principal
-    </a>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="librerias/bootstrap.min.css" >
 
-    <!-- Cabecera -->
-    <header id="site-header">
-      <div class="cabecera-superior">
-        <div class="container cabecera-contenido">
-          <!-- Logotipo -->
-          <a href="index.html" class="marca">
-            <span class="monograma">H</span>
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/style.css" >
+  <link rel="stylesheet" href="css/tarjetas.css" >
+  <link rel="stylesheet" href="css/index.css" >
 
-            <div>
-              <span class="marca-nombre">Horizonte</span>
-              <span class="marca-eslogan">
-                La actualidad financiera, sin ruido
-              </span>
-            </div>
-          </a>
+  <!-- Librerías -->
+  <script src="librerias/jquery.min.js" defer></script>
+  <script src="librerias/bootstrap.bundle.min.js" defer></script>
 
-          <!-- Buscador -->
-          <form
-            class="buscador"
-            action="listado.html"
-            method="get"
-            role="search"
-          >
-            <input
-              type="search"
-              name="q"
-              placeholder="Buscar noticias..."
-              aria-label="Buscar noticias"
-              aria-controls="resultados-busqueda"
-              autocomplete="off"
-              required
-            />
+  <!-- JavaScript propio -->
+  <script src="js/main.js" defer></script>
+  <script src="js/buscador.js" defer></script>
+  <script src="js/favoritos.js" defer></script>
+  <script src="js/para-ti.js" defer></script>
+  <script src="js/noticias.js" defer></script>
+  <script src="js/mercados.js" defer></script>
+</head>
 
-            <button type="submit" aria-label="Buscar">
-              <img src="assets/icons/buscar.svg" alt="" />
-            </button>
+<body>
+  <!-- Cabecera -->
+  <header id="site-header">
+    <div class="cabecera-superior">
+      <div class="container cabecera-contenido">
+        <!-- Logotipo -->
+        <a href="index.html" class="marca">
+          <span class="monograma">H</span>
 
-            <!-- Resultados instantáneos -->
-            <div id="resultados-busqueda" hidden></div>
-          </form>
-
-          <!-- Favoritos -->
-          <a
-            href="favoritos.html"
-            class="boton-icono acceso-favoritos"
-            aria-label="Noticias guardadas"
-          >
-            <img src="assets/icons/favorito.svg" alt="" />
-
-            <span id="contador-favoritos" hidden>0</span>
-          </a>
-
-          <!-- Modo oscuro -->
-          <button
-            id="boton-tema"
-            class="boton-icono"
-            type="button"
-            aria-label="Activar modo oscuro"
-          >
-            <img id="icono-luna" src="assets/icons/luna.svg" alt="" />
-
-            <img id="icono-sol" src="assets/icons/sol.svg" alt="" hidden />
-          </button>
-
-          <!-- Menú móvil -->
-          <button
-            id="boton-menu"
-            class="boton-icono d-lg-none"
-            type="button"
-            aria-label="Abrir menú"
-            aria-controls="menu-principal"
-            aria-expanded="false"
-          >
-            <img src="assets/icons/menu.svg" alt="" />
-          </button>
-        </div>
-      </div>
-
-      <!-- Menú de navegación -->
-      <nav
-        class="navegacion"
-        id="menu-principal"
-        aria-label="Navegación principal"
-      >
-        <div class="container navegacion-contenido">
-          <ul class="menu-categorias">
-            <li>
-              <a href="index.html" class="activo" aria-current="page">Inicio</a>
-            </li>
-            <li><a href="listado.html?categoria=mercados">Mercados</a></li>
-            <li><a href="listado.html?categoria=economia">Economía</a></li>
-            <li>
-              <a href="listado.html?categoria=geopolitica">Geopolítica</a>
-            </li>
-            <li>
-              <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
-            </li>
-            <li><a href="listado.html?categoria=startups">Startups</a></li>
-            <li><a href="para-ti.html">Para ti</a></li>
-          </ul>
-
-          <span id="fecha-actual"></span>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Banner de mercados -->
-    <section id="mercados" aria-label="Indicadores financieros">
-      <div class="container">
-        <p id="fecha-mercados"></p>
-
-        <div class="mercados-contenido">
-          <div
-            id="mercados-lista"
-            role="region"
-            tabindex="0"
-            aria-label="Listado de indicadores"
-          ></div>
-
-          <div class="mercados-controles">
-            <button
-              id="mercados-anterior"
-              type="button"
-              aria-label="Desplazar a la izquierda"
-            >
-              &#10094;
-            </button>
-
-            <button id="mercados-pausa" type="button">Pausar</button>
-
-            <button
-              id="mercados-siguiente"
-              type="button"
-              aria-label="Desplazar a la derecha"
-            >
-              &#10095;
-            </button>
+          <div>
+            <span class="marca-nombre">Horizonte</span>
+            <span class="marca-eslogan">La actualidad financiera, sin ruido</span>
           </div>
-        </div>
+        </a>
+
+        <!-- Buscador -->
+        <form class="buscador" action="listado.html" method="get">
+          <input type="search" name="q" placeholder="Buscar noticias..." required >
+
+          <button type="submit">
+            <img src="assets/icons/buscar.svg" alt="Buscar noticias" >
+          </button>
+
+          <!-- Resultados instantáneos -->
+          <div id="resultados-busqueda" hidden></div>
+        </form>
+
+        <!-- Favoritos -->
+        <a href="favoritos.html" class="boton-icono acceso-favoritos">
+          <img src="assets/icons/favorito.svg" alt="Mis favoritos" >
+
+          <span id="contador-favoritos" hidden>0</span>
+        </a>
+
+        <!-- Modo oscuro -->
+        <button id="boton-tema" class="boton-icono" type="button">
+          <img id="icono-luna" src="assets/icons/luna.svg" alt="Activar modo oscuro" >
+
+          <img id="icono-sol" src="assets/icons/sol.svg" alt="Activar modo claro" hidden >
+        </button>
+
+        <!-- Menú móvil -->
+        <button id="boton-menu" class="boton-icono d-lg-none" type="button">
+          <img src="assets/icons/menu.svg" alt="Menú de navegación" >
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú -->
+    <nav class="navegacion" id="menu-principal">
+      <div class="container navegacion-contenido">
+        <ul class="menu-categorias">
+          <li>
+            <a href="index.html" class="activo">Inicio</a>
+          </li>
+          <li><a href="listado.html?categoria=mercados">Mercados</a></li>
+          <li><a href="listado.html?categoria=economia">Economía</a></li>
+          <li>
+            <a href="listado.html?categoria=geopolitica">Geopolítica</a>
+          </li>
+          <li>
+            <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
+          </li>
+          <li><a href="listado.html?categoria=startups">Startups</a></li>
+          <li><a href="para-ti.html">Para ti</a></li>
+        </ul>
+
+        <span id="fecha-actual"></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Banner de mercados -->
+  <section id="mercados">
+    <div class="container">
+      <p id="fecha-mercados"></p>
+
+      <div class="mercados-contenido">
+        <div id="mercados-lista"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="container py-4" id="contenido-principal">
+    <!-- Portada -->
+    <section id="portada" class="mb-5">
+      <h1>En portada</h1>
+
+      <div class="row g-4">
+        <div id="noticia-principal" class="col-12 col-lg-7"></div>
+
+        <div id="noticias-secundarias" class="col-12 col-lg-5"></div>
       </div>
     </section>
 
-    <!-- Contenido principal -->
-    <main class="container py-4" id="contenido-principal" tabindex="-1">
-      <noscript>
-        <p>Activa JavaScript para consultar las noticias y utilizar Horizonte.</p>
-      </noscript>
+    <!-- Últimas noticias -->
+    <section id="ultimas-noticias">
+      <h2>Últimas noticias</h2>
 
-      <!-- Noticias destacadas -->
-      <section id="portada" class="mb-5">
-        <h1>En portada</h1>
+      <div id="noticias-grid" class="row g-4"></div>
 
-        <div class="row g-4">
-          <div id="noticia-principal" class="col-12 col-lg-7"></div>
+      <div id="scroll-sentinel">
+        <button id="cargar-mas-noticias" class="btn btn-success" type="button">
+          Cargar más noticias
+        </button>
+      </div>
+    </section>
+  </main>
 
-          <div id="noticias-secundarias" class="col-12 col-lg-5"></div>
+  <!-- Footer -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Identidad de Horizonte -->
+        <div class="col-12 col-md-5">
+          <a href="index.html">
+            <img src="assets/logo.svg" class="footer-logo" alt="Horizonte. La actualidad financiera, sin ruido" >
+          </a>
+
+          <p class="footer-descripcion">
+            Información económica clara, concisa y accesible.
+          </p>
         </div>
-      </section>
 
-      <!-- Últimas noticias -->
-      <section id="ultimas-noticias">
-        <h2>Últimas noticias</h2>
+        <!-- Secciones -->
+        <div class="col-12 col-md-4">
+          <h2 class="footer-titulo">Secciones</h2>
 
-        <div id="noticias-grid" class="row g-4"></div>
+          <div class="row g-2">
+            <div class="col-6">
+              <a href="listado.html?categoria=mercados">Mercados</a>
+            </div>
 
-        <div id="scroll-sentinel" aria-live="polite"></div>
-      </section>
-    </main>
+            <div class="col-6">
+              <a href="listado.html?categoria=economia">Economía</a>
+            </div>
 
-    <!-- Footer -->
-    <footer id="site-footer">
-      <div class="container">
-        <div class="row g-4">
-          <!-- Identidad de Horizonte -->
-          <div class="col-12 col-md-5">
-            <a href="index.html">
-              <img
-                src="assets/logo.svg"
-                class="footer-logo"
-                alt="Horizonte. La actualidad financiera, sin ruido"
-              />
-            </a>
+            <div class="col-6">
+              <a href="listado.html?categoria=geopolitica">Geopolítica</a>
+            </div>
 
-            <p class="footer-descripcion">
-              Información económica clara, concisa y accesible.
-            </p>
-          </div>
+            <div class="col-6">
+              <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
+            </div>
 
-          <!-- Secciones -->
-          <div class="col-12 col-md-4">
-            <h2 class="footer-titulo">Secciones</h2>
+            <div class="col-6">
+              <a href="listado.html?categoria=startups">Startups</a>
+            </div>
 
-            <div class="row g-2">
-              <div class="col-6">
-                <a href="listado.html?categoria=mercados">Mercados</a>
-              </div>
-
-              <div class="col-6">
-                <a href="listado.html?categoria=economia">Economía</a>
-              </div>
-
-              <div class="col-6">
-                <a href="listado.html?categoria=geopolitica">Geopolítica</a>
-              </div>
-
-              <div class="col-6">
-                <a href="listado.html?categoria=tecnologia">Tecnología e IA</a>
-              </div>
-
-              <div class="col-6">
-                <a href="listado.html?categoria=startups">Startups</a>
-              </div>
-
-              <div class="col-6">
-                <a href="para-ti.html">Para ti</a>
-              </div>
+            <div class="col-6">
+              <a href="para-ti.html">Para ti</a>
             </div>
           </div>
-
-          <!-- Principios -->
-          <div class="col-12 col-md-3">
-            <h2 class="footer-titulo">Principios</h2>
-
-            <ul class="footer-principios">
-              <li>Sin publicidad</li>
-              <li>Fuentes originales citadas</li>
-              <li>Lectura clara y accesible</li>
-            </ul>
-          </div>
         </div>
 
-        <!-- Parte inferior -->
-        <div class="footer-inferior">
-          <span>© 2026 Horizonte</span>
+        <!-- Principios -->
+        <div class="col-12 col-md-3">
+          <h2 class="footer-titulo">Principios</h2>
 
-          <span>Proyecto académico · Ingeniería Web I</span>
+          <ul class="footer-principios">
+            <li>Sin publicidad</li>
+            <li>Fuentes originales citadas</li>
+            <li>Lectura clara y accesible</li>
+          </ul>
         </div>
       </div>
-    </footer>
-  </body>
+
+      <!-- Parte inferior -->
+      <div class="footer-inferior">
+        <span>© 2026 Horizonte</span>
+
+        <span>Proyecto académico · Ingeniería Web I</span>
+      </div>
+    </div>
+  </footer>
+</body>
+
 </html>

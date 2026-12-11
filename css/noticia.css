@@ -1,8 +1,10 @@
-/* Cabecera */
+/* CABECERA DEL ARTÍCULO */
+
 .articulo-cabecera {
   max-width: 1000px;
   margin-bottom: 28px;
 }
+
 #articulo-categoria {
   display: block;
   color: var(--color-acento);
@@ -11,16 +13,20 @@
   text-transform: uppercase;
   margin-bottom: 12px;
 }
+
 #articulo-titulo {
   font-size: 44px;
   line-height: 1.2;
   margin-bottom: 16px;
 }
+
 #articulo-subtitulo {
   font-size: 20px;
   line-height: 1.5;
   color: var(--color-secundario);
 }
+
+/* Distribuimos el autor, la fecha y el botón de favoritos. */
 .articulo-meta {
   display: flex;
   align-items: center;
@@ -31,121 +37,175 @@
   border-bottom: 1px solid var(--color-borde);
   padding-bottom: 20px;
 }
+
 #articulo-autor {
   font-weight: 600;
 }
+
+/* Colocamos el botón de favoritos a la derecha. */
 #articulo-favorito {
   margin-left: auto;
 }
 
-/* Distribución */
+/* DISTRIBUCIÓN DEL ARTÍCULO */
+
+/* Creamos dos columnas mediante CSS Grid.
+   El cuerpo ocupa dos partes y los paneles laterales una. */
 .articulo-distribucion {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  grid-template-areas: 'cuerpo resumen' 'cuerpo fuentes';
+
+  /* Definimos la posición de cada sección. */
+  grid-template-areas:
+    'cuerpo resumen'
+    'cuerpo fuentes';
+
   grid-template-rows: auto 1fr;
   gap: 24px;
   align-items: start;
 }
+
+/* Asignamos cada elemento a su zona de la cuadrícula. */
 .articulo-cuerpo {
   grid-area: cuerpo;
+
+  /* Evita que el contenido desborde su columna. */
   min-width: 0;
 }
+
 .articulo-resumen {
   grid-area: resumen;
 }
+
 .articulo-fuentes {
   grid-area: fuentes;
 }
 
-/* Imagen y texto */
+/* IMAGEN Y TEXTO */
+
 #articulo-imagen {
   display: block;
   width: 100%;
   border-radius: 6px;
 }
+
+/* Información sobre el autor y la licencia de la imagen. */
 #articulo-credito {
   margin-top: 10px;
   font-size: 12px;
   color: var(--color-secundario);
 }
+
 #articulo-credito a {
   text-decoration: underline;
 }
+
+/* Formato del contenido principal de la noticia. */
 #articulo-texto {
   font-size: 17px;
   line-height: 1.8;
   margin-top: 24px;
   text-align: justify;
 }
+
 #articulo-texto p {
   margin-bottom: 20px;
 }
 
-/* Paneles laterales */
+/* PANELES DE RESUMEN Y FUENTES */
+
+/* Compartimos los mismos estilos entre ambos paneles. */
 .panel-articulo {
   background-color: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: 8px;
   padding: 20px;
 }
+
 .panel-articulo h2 {
   font-size: 21px;
   border-bottom: 1px solid var(--color-borde);
   padding-bottom: 12px;
   margin-bottom: 16px;
 }
+
 .panel-articulo ul {
   padding-left: 20px;
   margin-bottom: 0;
 }
+
 .panel-articulo li {
   font-size: 14px;
   line-height: 1.6;
   margin-bottom: 10px;
 }
+
 .articulo-fuentes a {
   color: var(--color-acento);
   text-decoration: underline;
 }
 
-/* Relacionadas y error */
+/* NOTICIAS RELACIONADAS */
+
 #noticias-relacionadas {
   margin-top: 48px;
   padding-top: 24px;
   border-top: 1px solid var(--color-borde);
 }
+
+/* Seleccionamos únicamente el título directo de la sección. */
 #noticias-relacionadas > h2 {
   margin-bottom: 24px;
 }
+
+/* MENSAJE DE ERROR */
+
+/* Se muestra cuando el ID de la noticia no existe. */
 #error-noticia {
   color: var(--color-negativo);
   font-size: 18px;
   padding: 20px 0;
 }
+
+/* Si no hay ningún mensaje, ocultamos el elemento. */
 #error-noticia:empty {
   display: none;
 }
 
-/* Responsive */
+/* DISEÑO RESPONSIVE */
+
+/* En tablets y móviles utilizamos una sola columna.
+   Primero mostramos el resumen, después la noticia
+   y finalmente las fuentes. */
 @media (max-width: 991px) {
   .articulo-distribucion {
     grid-template-columns: 1fr;
-    grid-template-areas: 'resumen' 'cuerpo' 'fuentes';
+
+    grid-template-areas:
+      'resumen'
+      'cuerpo'
+      'fuentes';
+
     grid-template-rows: auto;
   }
+
   #articulo-titulo {
     font-size: 34px;
   }
 }
 
+/* Adaptamos el tamaño del texto a teléfonos móviles. */
 @media (max-width: 575px) {
   #articulo-titulo {
     font-size: 28px;
   }
+
   #articulo-subtitulo {
     font-size: 17px;
   }
+
+  /* Evitamos espacios excesivos entre palabras
+     al leer texto en pantallas pequeñas. */
   #articulo-texto {
     font-size: 16px;
     text-align: left;

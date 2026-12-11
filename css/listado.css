@@ -1,38 +1,53 @@
-/* Cabecera del listado */
+/* CABECERA DEL LISTADO */
+
 #listado-titulo {
   font-size: 40px;
   margin-bottom: 12px;
 }
+
 #listado-descripcion {
   font-size: 17px;
   line-height: 1.6;
 }
+
 #listado-contador,
 .listado-orden label {
   font-size: 14px;
 }
+
+/* Compartimos el color secundario entre varios elementos. */
 #listado-descripcion,
 #listado-contador,
 .listado-orden label,
 #mensaje-listado {
   color: var(--color-secundario);
 }
+
+/* MENSAJES DEL LISTADO */
+
 #mensaje-listado {
   font-size: 16px;
 }
+
+/* Ocultamos el mensaje cuando no contiene texto. */
 #mensaje-listado:empty {
   display: none;
 }
 
-/* Ordenación */
+/* SELECTOR DE ORDENACIÓN */
+
 .listado-orden {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
+/* Evita que el texto de la etiqueta se divida en varias líneas. */
 .listado-orden label {
   white-space: nowrap;
 }
+
+/* Personalizamos el selector utilizando las variables generales. */
 #orden-noticias {
   width: 180px;
   font-size: 14px;
@@ -40,18 +55,24 @@
   color: var(--color-texto);
   border-color: var(--color-borde);
 }
+
+/* Quitamos la imagen de fondo del selector en modo oscuro. */
 html.modo-oscuro #orden-noticias {
   background-image: none;
 }
 
-/* Móvil */
+/* DISEÑO RESPONSIVE */
+
 @media (max-width: 575px) {
   #listado-titulo {
     font-size: 30px;
   }
+
   #listado-descripcion {
     font-size: 15px;
   }
+
+  /* Aprovechamos todo el ancho disponible en móviles. */
   .listado-orden,
   #orden-noticias {
     width: 100%;

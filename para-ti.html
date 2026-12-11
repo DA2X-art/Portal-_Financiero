@@ -9,6 +9,13 @@
 
     <link rel="icon" href="assets/favicon.svg" />
 
+    <!-- Recuperar el tema guardado antes de cargar los estilos -->
+    <script>
+      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
+        document.documentElement.classList.add('modo-oscuro');
+      }
+    </script>
+
     <!-- Bootstrap -->
     <link rel="stylesheet" href="librerias/bootstrap.min.css" />
 
@@ -27,18 +34,9 @@
     <script src="js/favoritos.js" defer></script>
     <script src="js/para-ti.js" defer></script>
     <script src="js/noticias.js" defer></script>
-    <script>
-      if (localStorage.getItem('horizonte_tema') === 'oscuro') {
-        document.documentElement.classList.add('modo-oscuro');
-      }
-  </script>
   </head>
 
   <body>
-    <a class="visually-hidden-focusable" href="#pagina-para-ti">
-      Saltar al contenido principal
-    </a>
-
     <!-- Cabecera -->
     <header id="site-header">
       <div class="cabecera-superior">
@@ -49,9 +47,7 @@
 
             <div>
               <span class="marca-nombre">Horizonte</span>
-              <span class="marca-eslogan">
-                La actualidad financiera, sin ruido
-              </span>
+              <span class="marca-eslogan">La actualidad financiera, sin ruido</span>
             </div>
           </a>
 
@@ -59,21 +55,16 @@
           <form
             class="buscador"
             action="listado.html"
-            method="get"
-            role="search"
-          >
+            method="get">
             <input
               type="search"
               name="q"
               placeholder="Buscar noticias..."
-              aria-label="Buscar noticias"
-              aria-controls="resultados-busqueda"
-              autocomplete="off"
               required
             />
 
-            <button type="submit" aria-label="Buscar">
-              <img src="assets/icons/buscar.svg" alt="" />
+            <button type="submit">
+              <img src="assets/icons/buscar.svg" alt="Buscar noticias" />
             </button>
 
             <!-- Resultados instantáneos -->
@@ -83,10 +74,8 @@
           <!-- Favoritos -->
           <a
             href="favoritos.html"
-            class="boton-icono acceso-favoritos"
-            aria-label="Noticias guardadas"
-          >
-            <img src="assets/icons/favorito.svg" alt="" />
+            class="boton-icono acceso-favoritos">
+            <img src="assets/icons/favorito.svg" alt="Mis favoritos" />
 
             <span id="contador-favoritos" hidden>0</span>
           </a>
@@ -95,34 +84,26 @@
           <button
             id="boton-tema"
             class="boton-icono"
-            type="button"
-            aria-label="Activar modo oscuro"
-          >
-            <img id="icono-luna" src="assets/icons/luna.svg" alt="" />
+            type="button">
+            <img id="icono-luna" src="assets/icons/luna.svg" alt="Activar modo oscuro" />
 
-            <img id="icono-sol" src="assets/icons/sol.svg" alt="" hidden />
+            <img id="icono-sol" src="assets/icons/sol.svg" alt="Activar modo claro" hidden />
           </button>
 
           <!-- Menú móvil -->
           <button
             id="boton-menu"
             class="boton-icono d-lg-none"
-            type="button"
-            aria-label="Abrir menú"
-            aria-controls="menu-principal"
-            aria-expanded="false"
-          >
-            <img src="assets/icons/menu.svg" alt="" />
+            type="button">
+            <img src="assets/icons/menu.svg" alt="Menú de navegación" />
           </button>
         </div>
       </div>
 
-      <!-- Menú de navegación -->
+      <!-- Menú -->
       <nav
         class="navegacion"
-        id="menu-principal"
-        aria-label="Navegación principal"
-      >
+        id="menu-principal">
         <div class="container navegacion-contenido">
           <ul class="menu-categorias">
             <li>
@@ -138,7 +119,7 @@
             </li>
             <li><a href="listado.html?categoria=startups">Startups</a></li>
             <li>
-              <a href="para-ti.html" class="activo" aria-current="page">
+              <a href="para-ti.html" class="activo">
                 Para ti
               </a>
             </li>
@@ -149,16 +130,14 @@
       </nav>
     </header>
 
-    <main id="pagina-para-ti" class="container py-4" tabindex="-1">
-      <noscript>
-        <p>Activa JavaScript para consultar las noticias y utilizar Horizonte.</p>
-      </noscript>
+    <!-- Contenido principal -->
 
+    <main id="pagina-para-ti" class="container py-4">
       <!-- Ruta de navegación -->
-      <nav class="ruta-noticia" aria-label="Ruta de navegación">
+      <nav class="ruta-noticia">
         <a href="index.html">Inicio</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Para ti</span>
+        <span>/</span>
+        <span>Para ti</span>
       </nav>
 
       <!-- Cabecera -->
@@ -170,7 +149,7 @@
         </p>
       </div>
 
-      <p id="mensaje-para-ti" aria-live="polite"></p>
+      <p id="mensaje-para-ti"></p>
 
       <!-- Selección de intereses -->
       <section id="panel-intereses" hidden>
@@ -181,7 +160,7 @@
         <form id="formulario-intereses">
           <div id="intereses-grid" class="row g-3"></div>
 
-          <p id="error-intereses" aria-live="polite"></p>
+          <p id="error-intereses"></p>
 
           <div class="intereses-acciones">
             <button type="submit" class="boton-principal">
@@ -202,13 +181,12 @@
             <h2>Tus intereses</h2>
             <div id="intereses-seleccionados"></div>
           </div>
-
           <button id="editar-intereses" type="button">Editar intereses</button>
         </div>
 
         <h2>Noticias para ti</h2>
 
-        <p id="para-ti-contador" aria-live="polite"></p>
+        <p id="para-ti-contador"></p>
 
         <div id="noticias-grid" class="row g-4"></div>
       </section>

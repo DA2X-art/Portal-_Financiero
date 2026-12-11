@@ -1,19 +1,22 @@
-// buscador.js: buscador instantáneo de la cabecera y página de resultados completos.
+// BUSCADOR DE NOTICIAS
 
-// Quita mayúsculas y tildes para que "Economía" y "economia" coincidan
+// Eliminamos las mayúsculas y las tildes para facilitar la búsqueda.
+// Así, escribir "economia" encuentra también "Economía".
 function normalizarTexto(texto) {
-  const minusculas = texto.toLowerCase();
-  const sinAcentos = minusculas
+  // normalize separa las letras de sus tildes.
+  // replace elimina las marcas de acentuación.
+  return texto
+    .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
-  return sinAcentos;
 }
 
-// Devuelve las noticias que contienen el texto buscado
+// Buscamos las noticias que contienen el texto introducido.
 function buscarNoticias(consulta) {
   const termino = normalizarTexto(consulta.trim());
   const resultados = [];
 
+  // Si la búsqueda está vacía, devolvemos un array vacío.
   if (termino === '') {
     return resultados;
   }
@@ -21,7 +24,8 @@ function buscarNoticias(consulta) {
   for (let i = 0; i < noticias.length; i++) {
     const noticia = noticias[i];
 
-    // Se junta todo el texto de la noticia donde se quiere buscar
+    // Unimos los campos en los que queremos buscar.
+    // join convierte las etiquetas del array en texto.
     const textoNoticia = normalizarTexto(
       noticia.titulo +
         ' ' +
@@ -34,6 +38,8 @@ function buscarNoticias(consulta) {
         noticia.etiquetas.join(' ')
     );
 
+    // includes comprueba si el texto contiene
+    // lo que ha escrito el usuario.
     if (textoNoticia.includes(termino)) {
       resultados.push(noticia);
     }
@@ -42,7 +48,7 @@ function buscarNoticias(consulta) {
   return resultados;
 }
 
-// Crea el enlace de una coincidencia dentro del desplegable
+// Creamos un enlace para cada resultado del desplegable.
 function crearResultadoBusqueda(noticia) {
   const enlace = $('<a>')
     .addClass('resultado-busqueda')
@@ -54,26 +60,33 @@ function crearResultadoBusqueda(noticia) {
 
   const titulo = $('<span>').addClass('resultado-titulo').text(noticia.titulo);
 
+  // Introducimos la categoría y el título dentro del enlace.
   enlace.append(categoria, titulo);
+
   return enlace;
 }
 
-// Activa los eventos del buscador de la cabecera
+// BUSCADOR INSTANTÁNEO
+
 function inicializarBuscador() {
   const campo = $('.buscador input');
   const contenedor = $('#resultados-busqueda');
 
-  // Cada vez que se escribe, se actualiza el desplegable
+  // input se ejecuta cada vez que el usuario modifica el texto.
   campo.on('input', function () {
     const consulta = campo.val().trim();
+
+    // Borramos los resultados anteriores para evitar duplicados.
     contenedor.empty();
 
+    // Ocultamos el desplegable si no hay texto.
     if (consulta === '') {
       contenedor.prop('hidden', true);
       return;
     }
 
     const resultados = buscarNoticias(consulta);
+
     contenedor.prop('hidden', false);
 
     if (resultados.length === 0) {
@@ -81,17 +94,16 @@ function inicializarBuscador() {
       return;
     }
 
-    // Solo se muestran las 5 primeras coincidencias
-    let cantidad = resultados.length;
-    if (cantidad > 5) {
-      cantidad = 5;
-    }
+    // Math.min devuelve el menor de los dos números.
+    // Mostramos un máximo de cinco resultados.
+    const cantidad = Math.min(resultados.length, 5);
 
     for (let i = 0; i < cantidad; i++) {
       contenedor.append(crearResultadoBusqueda(resultados[i]));
     }
 
-    // Enlace a la página con todos los resultados
+    // Creamos un enlace para consultar todos los resultados.
+    // encodeURIComponent prepara el texto para incluirlo en la URL.
     const verTodos = $('<a>')
       .addClass('ver-resultados')
       .attr('href', 'listado.html?q=' + encodeURIComponent(consulta))
@@ -100,22 +112,16 @@ function inicializarBuscador() {
     contenedor.append(verTodos);
   });
 
-  // Cerrar el desplegable al hacer clic fuera del buscador
+  // Ocultamos el desplegable al pulsar fuera del buscador.
+  // closest comprueba si el elemento pulsado pertenece al formulario.
   $(document).on('click', function (evento) {
     if ($(evento.target).closest('.buscador').length === 0) {
       contenedor.prop('hidden', true);
     }
   });
 
-  // Cerrar con la tecla Escape
-  $('.buscador').on('keydown', function (evento) {
-    if (evento.key === 'Escape') {
-      campo.trigger('focus');
-      contenedor.prop('hidden', true);
-    }
-  });
-
-  // Impedir enviar el formulario si solo hay espacios
+  // trim elimina los espacios del principio y del final.
+  // preventDefault impide enviar el formulario si está vacío.
   $('.buscador').on('submit', function (evento) {
     if (campo.val().trim() === '') {
       evento.preventDefault();
@@ -123,21 +129,25 @@ function inicializarBuscador() {
   });
 }
 
-// Página listado.html?q=...: rellena los textos y muestra todas las coincidencias
+// PÁGINA DE RESULTADOS
+
+// Muestra todas las noticias que coinciden con la búsqueda.
 function mostrarBusqueda(consulta) {
   consulta = consulta.trim();
 
-  document.title = 'Resultados de búsqueda | Horizonte';
   $('#listado-titulo').text('Resultados de búsqueda');
   $('#listado-ruta').text('Búsqueda');
   $('#listado-descripcion').text('Resultados para "' + consulta + '"');
+
+  // Mantenemos el texto buscado en el campo del formulario.
   $('.buscador input').val(consulta);
 
-  // noticiasListado es la variable compartida que usa ordenarListado (noticias.js)
+  // Guardamos los resultados en la variable compartida
+  // con noticias.js para reutilizar sus funciones.
   noticiasListado = buscarNoticias(consulta);
+
   ordenarListado();
 
-  $('#orden-noticias').on('change', function () {
-    ordenarListado();
-  });
+  // Volvemos a ordenar cuando cambia el selector.
+  $('#orden-noticias').on('change', ordenarListado);
 }

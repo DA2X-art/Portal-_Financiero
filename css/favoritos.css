@@ -1,15 +1,20 @@
-/* Cabecera y controles */
+/* CABECERA Y CONTROLES */
+
 .favoritos-descripcion,
 #favoritos-contador,
 #mensaje-favoritos {
   color: var(--color-secundario);
 }
+
 .favoritos-descripcion {
   font-size: 16px;
 }
+
 #favoritos-contador {
   font-size: 14px;
 }
+
+/* Distribuimos el filtro y el botón de eliminar favoritos. */
 .favoritos-controles {
   display: flex;
   align-items: center;
@@ -17,6 +22,8 @@
   gap: 12px;
   font-size: 14px;
 }
+
+/* Compartimos los estilos del selector y del botón. */
 #favoritos-filtro,
 #vaciar-favoritos {
   background-color: var(--color-superficie);
@@ -25,70 +32,98 @@
   border-radius: 6px;
   padding: 8px 12px;
 }
+
 #vaciar-favoritos {
   color: var(--color-negativo);
 }
+
+/* Reducimos la opacidad cuando no hay favoritos que eliminar. */
 #vaciar-favoritos:disabled {
   opacity: 0.5;
   cursor: default;
 }
+
+/* MENSAJES DE FAVORITOS */
+
 #mensaje-favoritos {
   padding: 20px 0;
 }
+
+/* Ocultamos el mensaje cuando no contiene texto. */
 #mensaje-favoritos:empty {
   display: none;
 }
+
 #explorar-noticias {
   color: var(--color-acento);
   text-decoration: underline;
 }
 
-/* Tarjetas horizontales */
+/* TARJETAS HORIZONTALES */
+
+/* Cambiamos la distribución vertical de las tarjetas
+   por una distribución horizontal en favoritos. */
 #pagina-favoritos .tarjeta-noticia,
 #pagina-favoritos #noticias-grid .tarjeta-noticia > a {
   flex-direction: row;
   align-items: center;
 }
+
+/* Permitimos que el contenido se ajuste al espacio disponible. */
 #pagina-favoritos #noticias-grid .tarjeta-noticia > a,
 #pagina-favoritos .noticia-contenido {
   min-width: 0;
 }
-#pagina-favoritos #noticias-grid .noticia-imagen,
-#pagina-favoritos #noticias-grid .imagen-pendiente {
+
+/* Reducimos el tamaño de las imágenes para obtener
+   una lista de noticias más compacta. */
+#pagina-favoritos #noticias-grid .noticia-imagen {
   width: 200px;
   aspect-ratio: 4 / 3;
   flex-shrink: 0;
 }
+
 #pagina-favoritos #noticias-grid .noticia-titulo {
   font-size: 21px;
 }
+
+/* Colocamos la fecha y el botón de favoritos en vertical. */
 #pagina-favoritos #noticias-grid .noticia-meta {
   flex-direction: column;
   margin-top: 0;
   padding: 16px;
 }
+
 #pagina-favoritos .boton-favorito {
   margin-left: 0;
 }
 
-/* Móvil */
+/* DISEÑO RESPONSIVE */
+
 @media (max-width: 767px) {
+  /* Colocamos la información inferior debajo de la noticia. */
   #pagina-favoritos .tarjeta-noticia {
     flex-direction: column;
     align-items: stretch;
   }
-  #pagina-favoritos #noticias-grid .noticia-imagen,
-  #pagina-favoritos #noticias-grid .imagen-pendiente {
+
+  /* Utilizamos imágenes cuadradas más pequeñas. */
+  #pagina-favoritos #noticias-grid .noticia-imagen {
     width: 120px;
     aspect-ratio: 1 / 1;
   }
+
   #pagina-favoritos #noticias-grid .noticia-titulo {
     font-size: 17px;
   }
+
+  /* Situamos la fecha y el botón en extremos opuestos. */
   #pagina-favoritos #noticias-grid .noticia-meta {
     flex-direction: row;
     justify-content: space-between;
   }
+
+  /* Ocultamos el resumen para ahorrar espacio en móviles. */
   #pagina-favoritos .noticia-resumen {
     display: none;
   }
