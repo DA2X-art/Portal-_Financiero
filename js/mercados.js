@@ -1,6 +1,6 @@
-// mercados.js: banner de indicadores financieros (datos de data/mercados.json).
+// banner de indicadores financieros 
 
-// Ancho en píxeles de "una vuelta" completa del banner (0 = no hace falta bucle)
+// variable para almacenar el ancho de una vuelta completa del banner
 let anchoUnaVuelta = 0;
 
 // Cuando la página está lista se cargan los datos y se activa el desplazamiento
@@ -21,7 +21,7 @@ function cargarMercados() {
       crearIndicador(datos.indicadores[i], false);
     }
 
-    // Bucle continuo: si los indicadores no caben en pantalla, se repiten una vez
+    // Bucle continuo  si los indicadores no caben en pantalla, se repiten una vez
     // al final para que, al llegar al último, aparezca de nuevo el primero sin salto
     const listaDOM = $('#mercados-lista')[0];
 
@@ -42,15 +42,11 @@ function cargarMercados() {
   });
 }
 
-// Crea un indicador (nombre, minigráfico, valor y variación) y lo añade a la lista
-// esCopia = true para los indicadores repetidos del bucle (se ocultan a lectores y teclado)
+// Crea un indicador y lo añade a la lista
 function crearIndicador(mercado, esCopia) {
-  const indicador = $('<div>').addClass('indicador');
 
-  const nombre = $('<a>')
-    .addClass('indicador-nombre')
-    .attr('href', mercado.fuente)
-    .text(mercado.nombre);
+  const indicador = $('<div>').addClass('indicador');
+  const nombre = $('<a>').addClass('indicador-nombre').attr('href', mercado.fuente).text(mercado.nombre);
 
   // El valor se formatea con el número de decimales que indica el JSON
   const valorFormateado = mercado.valor.toLocaleString('es-ES', {
@@ -69,10 +65,7 @@ function crearIndicador(mercado, esCopia) {
     variacion.text(mercado.variacion + ' %');
   }
 
-  const grafico = $('<canvas>')
-    .attr('width', 50)
-    .attr('height', 24)
-    .attr('aria-hidden', 'true');
+  const grafico = $('<canvas>').attr('width', 50).attr('height', 24).attr('aria-hidden', 'true');
 
   if (esCopia) {
     indicador.attr('aria-hidden', 'true');

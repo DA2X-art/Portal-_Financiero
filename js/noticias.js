@@ -1,20 +1,19 @@
-// Variables globales compartidas con los demás archivos JS.
+// variables globales para almacenar los datos del JSON
 let noticias = [];
 let categorias = [];
 let ultimasNoticias = [];
 let noticiasListado = [];
 
-// Control de las noticias mostradas en la portada.
+// Contador de noticias mostradas en la portada para cargar más.
 let noticiasMostradas = 0;
 const noticiasPorCarga = 6;
 
-// Esperamos a que el HTML esté cargado.
+// Inicializamos la página cuando el DOM está listo.
 $(document).ready(function () {
   cargarNoticias();
 });
 
-// Cargamos las categorías y después las noticias.
-// getJSON convierte los datos del JSON en datos de JavaScript.
+// funcion para cargar los datos de los JSON
 function cargarNoticias() {
   $.getJSON('data/categorias.json', function (datosCategorias) {
     categorias = datosCategorias;
@@ -26,8 +25,7 @@ function cargarNoticias() {
   });
 }
 
-// Identificamos la página actual mediante sus IDs.
-// length indica cuántos elementos encuentra jQuery.
+// Función principal que determina qué mostrar según la página.
 function iniciarPagina() {
   inicializarBuscador();
   inicializarFavoritos();
@@ -45,27 +43,22 @@ function iniciarPagina() {
   }
 }
 
-// FUNCIONES DE ORDENACIÓN
-
-// localeCompare compara dos cadenas de texto.
-// Las fechas YYYY-MM-DD se pueden ordenar como texto.
+// funcion para ordenar las noticias por fecha más reciente primero.
 function ordenarPorFechaReciente(a, b) {
   return b.fecha.localeCompare(a.fecha);
 }
 
-// Invertimos la comparación para mostrar las antiguas primero.
+//función para ordenar las noticias por fecha más antigua primero.
 function ordenarPorFechaAntigua(a, b) {
   return a.fecha.localeCompare(b.fecha);
 }
 
-// Ordenamos los títulos alfabéticamente en español.
+// función para ordenar las noticias por título en español.
 function ordenarPorTitulo(a, b) {
   return a.titulo.localeCompare(b.titulo, 'es');
 }
 
-// FUNCIONES AUXILIARES
-
-// Buscamos el nombre de una categoría mediante su ID.
+// función para buscar el nombre de una categoría mediante su ID.
 function obtenerCategoria(id) {
   for (let i = 0; i < categorias.length; i++) {
     if (categorias[i].id === id) {
@@ -76,7 +69,7 @@ function obtenerCategoria(id) {
   return id;
 }
 
-// Recorremos las noticias hasta encontrar el ID solicitado.
+// función para buscar una noticia por su ID.
 function buscarNoticiaPorId(id) {
   for (let i = 0; i < noticias.length; i++) {
     if (noticias[i].id === id) {
@@ -88,10 +81,7 @@ function buscarNoticiaPorId(id) {
   return null;
 }
 
-// GENERACIÓN DE TARJETAS
-
-// Creamos una columna de Bootstrap e introducimos la tarjeta.
-// clasesColumna permite utilizar diferentes tamaños de columna.
+//funcion para agregar una tarjeta al grid y asignarle las clases de columna correspondientes.
 function agregarTarjetaAlGrid(noticia, clasesColumna) {
   const columna = $('<div>').addClass(clasesColumna);
 
@@ -99,44 +89,26 @@ function agregarTarjetaAlGrid(noticia, clasesColumna) {
   $('#noticias-grid').append(columna);
 }
 
-// Creamos una tarjeta utilizando los datos del JSON.
-// esPrincipal indica si es la noticia destacada de la portada.
+// funcion para crear una tarjeta de noticia. 
 function crearTarjeta(noticia, esPrincipal) {
+
   const tarjeta = $('<article>').addClass('tarjeta-noticia');
-
-  // Añadimos el ID a la URL para abrir la noticia correspondiente.
   const enlace = $('<a>').attr('href', 'noticia.html?id=' + noticia.id);
-
-  // Creamos la imagen con los datos del JSON.
-  const imagen = $('<img>')
-    .attr('src', noticia.imagen.ruta)
-    .attr('alt', noticia.imagen.alt)
-    .addClass('noticia-imagen');
+  const imagen = $('<img>').attr('src', noticia.imagen.ruta).attr('alt', noticia.imagen.alt).addClass('noticia-imagen');
 
   enlace.append(imagen);
 
-  // Creamos los elementos HTML que contienen el texto.
-  // addClass añade clases CSS y text introduce texto.
   const contenido = $('<div>').addClass('noticia-contenido');
-
-  const categoria = $('<span>')
-    .addClass('noticia-categoria')
-    .text(obtenerCategoria(noticia.categoria));
-
+  const categoria = $('<span>').addClass('noticia-categoria').text(obtenerCategoria(noticia.categoria));
   const titulo = $('<h2>').addClass('noticia-titulo').text(noticia.titulo);
-
   const resumen = $('<p>').addClass('noticia-resumen').text(noticia.resumen);
-
-  // append introduce elementos dentro de otro elemento.
   contenido.append(categoria, titulo, resumen);
 
-  // Solo la noticia principal muestra las claves.
   if (esPrincipal) {
     const claves = $('<div>').addClass('noticia-claves');
     const tituloClaves = $('<h3>').text('Claves de la noticia');
     const lista = $('<ul>');
 
-    // Creamos un li por cada clave del JSON.
     for (let i = 0; i < noticia.claves.length; i++) {
       lista.append($('<li>').text(noticia.claves[i]));
     }
@@ -145,62 +117,48 @@ function crearTarjeta(noticia, esPrincipal) {
     contenido.append(claves);
   }
 
-  // Parte inferior de la tarjeta.
   const informacion = $('<div>').addClass('noticia-meta');
 
-  // Mostramos el autor únicamente en la noticia principal.
   if (esPrincipal) {
     informacion.append(
       $('<span>').addClass('noticia-autor').text(noticia.autor)
     );
   }
 
-  // split separa la fecha por guiones.
-  // reverse invierte el orden y join une los valores con barras.
-  // 2025-12-05 se convierte en 05/12/2025.
   const fechaEspanola = noticia.fecha.split('-').reverse().join('/');
 
   informacion.append($('<span>').addClass('noticia-fecha').text(fechaEspanola));
 
-  // Utilizamos la función definida en favoritos.js.
   informacion.append(crearBotonFavorito(noticia));
 
-  // El botón de favorito queda fuera del enlace para evitar
-  // que se abra la noticia al guardarla.
   enlace.append(contenido);
   tarjeta.append(enlace, informacion);
 
   return tarjeta;
 }
 
-// PORTADA (index.html)
+// portada (index.html)
 
-// Clasificamos las noticias según su prioridad.
+// funcion para mostrar las noticias en la portada.
 function mostrarPortada() {
   for (let i = 0; i < noticias.length; i++) {
     const noticia = noticias[i];
 
-    // Prioridad 1: noticia principal.
     if (noticia.prioridad === 1) {
       $('#noticia-principal').append(crearTarjeta(noticia, true));
 
-      // Prioridad 2: noticias secundarias.
     } else if (noticia.prioridad === 2) {
       $('#noticias-secundarias').append(crearTarjeta(noticia, false));
 
-      // El resto se guarda en últimas noticias.
     } else {
       ultimasNoticias.push(noticia);
     }
   }
 
-  // Ordenamos las noticias de más reciente a más antigua.
   ultimasNoticias.sort(ordenarPorFechaReciente);
 
-  // Mostramos las primeras seis noticias.
   mostrarUltimasNoticias();
 
-  // Cada clic carga otro bloque de noticias.
   $('#cargar-mas-noticias').on('click', mostrarUltimasNoticias);
 }
 
@@ -227,18 +185,15 @@ function mostrarUltimasNoticias() {
   }
 }
 
-// NOTICIA INDIVIDUAL (noticia.html)
+//noticias individuales (noticia.html)
 
-// Obtenemos el ID de la noticia desde la URL.
+//  función para obtener el ID de la noticia desde la URL.
 function mostrarNoticiaIndividual() {
-  // URLSearchParams permite leer parámetros como ?id=5.
-  const parametros = new URLSearchParams(window.location.search);
 
-  // Number convierte el ID de texto a número.
+  const parametros = new URLSearchParams(window.location.search);
   const id = Number(parametros.get('id'));
   const noticia = buscarNoticiaPorId(id);
 
-  // Si el ID no existe, detenemos la función.
   if (noticia === null) {
     $('#error-noticia').text('No se ha encontrado la noticia solicitada.');
     return;
@@ -248,57 +203,31 @@ function mostrarNoticiaIndividual() {
   mostrarNoticiasRelacionadas(noticia);
 }
 
-// Rellenamos el HTML con los datos de la noticia seleccionada.
+// función para rellenar el HTML con los datos de la noticia seleccionada.
 function rellenarNoticia(noticia) {
   const categoria = obtenerCategoria(noticia.categoria);
   const fechaEspanola = noticia.fecha.split('-').reverse().join('/');
 
-  // Información principal del artículo.
   $('#articulo-categoria').text(categoria);
   $('#articulo-titulo').text(noticia.titulo);
   $('#articulo-subtitulo').text(noticia.subtitulo);
   $('#articulo-autor').text(noticia.autor);
-
-  // datetime conserva la fecha original en el elemento time.
   $('#articulo-fecha').text(fechaEspanola).attr('datetime', noticia.fecha);
+  $('#articulo-categoria-enlace').text(categoria).attr('href', 'listado.html?categoria=' + noticia.categoria);
+  $('#articulo-imagen').attr('src', noticia.imagen.ruta).attr('alt', noticia.imagen.alt);
 
-  // Enlace para volver a la categoría de la noticia.
-  $('#articulo-categoria-enlace')
-    .text(categoria)
-    .attr('href', 'listado.html?categoria=' + noticia.categoria);
+  const credito = $('<a>').attr('href', noticia.imagen.fuente).text(noticia.imagen.credito);
+  const licencia = $('<a>').attr('href', noticia.imagen.urlLicencia).text(noticia.imagen.licencia);
+  $('#articulo-credito').append('Fotografía de archivo: ',credito,' · ',licencia);
 
-  // Cargamos la fotografía del artículo.
-  $('#articulo-imagen')
-    .attr('src', noticia.imagen.ruta)
-    .attr('alt', noticia.imagen.alt);
-
-  // Creamos los enlaces de los créditos y la licencia.
-  const credito = $('<a>')
-    .attr('href', noticia.imagen.fuente)
-    .text(noticia.imagen.credito);
-
-  const licencia = $('<a>')
-    .attr('href', noticia.imagen.urlLicencia)
-    .text(noticia.imagen.licencia);
-
-  $('#articulo-credito').append(
-    'Fotografía de archivo: ',
-    credito,
-    ' · ',
-    licencia
-  );
-
-  // Creamos un párrafo HTML por cada texto del array contenido.
   for (let i = 0; i < noticia.contenido.length; i++) {
     $('#articulo-texto').append($('<p>').text(noticia.contenido[i]));
   }
 
-  // Creamos la lista de claves de la noticia.
   for (let i = 0; i < noticia.claves.length; i++) {
     $('#articulo-claves').append($('<li>').text(noticia.claves[i]));
   }
 
-  // Creamos un enlace por cada fuente original.
   for (let i = 0; i < noticia.fuentes.length; i++) {
     const fuente = noticia.fuentes[i];
 
@@ -307,14 +236,11 @@ function rellenarNoticia(noticia) {
     $('#articulo-fuentes-lista').append($('<li>').append(enlace));
   }
 
-  // Añadimos el botón de favoritos.
   $('#articulo-favorito').append(crearBotonFavorito(noticia));
-
-  // Mostramos el artículo cuando todos los datos están cargados.
   $('#noticia-detalle').prop('hidden', false);
 }
 
-// Mostramos hasta tres noticias de la misma categoría.
+// función para mostrar hasta tres noticias de la misma categoría.
 function mostrarNoticiasRelacionadas(noticiaActual) {
   let cantidad = 0;
 
@@ -325,13 +251,11 @@ function mostrarNoticiasRelacionadas(noticiaActual) {
 
     const esOtraNoticia = noticia.id !== noticiaActual.id;
 
-    // Debe pertenecer a la misma categoría y ser otra noticia.
     if (mismaCategoria && esOtraNoticia) {
       agregarTarjetaAlGrid(noticia, 'col-12 col-md-6 col-lg-4');
 
       cantidad++;
 
-      // break termina el bucle cuando tenemos tres noticias.
       if (cantidad === 3) {
         break;
       }
@@ -343,15 +267,13 @@ function mostrarNoticiasRelacionadas(noticiaActual) {
   }
 }
 
-// LISTADOS (listado.html)
+//listado de noticias (listado.html)
 
-// Identificamos si el usuario ha seleccionado una categoría
-// o ha realizado una búsqueda.
+// función para mostrar el listado de noticias.
 function mostrarListado() {
   const parametros = new URLSearchParams(window.location.search);
   const consulta = parametros.get('q');
 
-  // Si existe el parámetro q, utilizamos el buscador.
   if (consulta !== null) {
     mostrarBusqueda(consulta);
     return;
@@ -362,7 +284,6 @@ function mostrarListado() {
 
   noticiasListado = [];
 
-  // Buscamos la categoría seleccionada.
   for (let i = 0; i < categorias.length; i++) {
     if (categorias[i].id === categoriaId) {
       categoriaEncontrada = categorias[i];
@@ -370,7 +291,6 @@ function mostrarListado() {
     }
   }
 
-  // Evitamos continuar si la categoría no existe.
   if (categoriaEncontrada === null) {
     $('#listado-titulo').text('Categoría no encontrada');
     $('#mensaje-listado').text('La categoría solicitada no existe.');
@@ -378,20 +298,16 @@ function mostrarListado() {
     return;
   }
 
-  // Rellenamos la cabecera de la categoría.
   $('#listado-titulo').text(categoriaEncontrada.nombre);
   $('#listado-ruta').text(categoriaEncontrada.nombre);
   $('#listado-descripcion').text(categoriaEncontrada.descripcion);
 
-  // Recorremos las noticias cargadas desde el JSON
-  // para seleccionar las que pertenecen a la categoría.
   for (let i = 0; i < noticias.length; i++) {
     if (noticias[i].categoria === categoriaId) {
       noticiasListado.push(noticias[i]);
     }
   }
 
-  // Buscamos el enlace de la categoría para resaltarlo en el menú.
   const enlaceMenu = $(
     ".menu-categorias a[href='listado.html?categoria=" + categoriaId + "']"
   );
@@ -400,11 +316,10 @@ function mostrarListado() {
 
   ordenarListado();
 
-  // Ordenamos nuevamente cuando cambia el selector.
   $('#orden-noticias').on('change', ordenarListado);
 }
 
-// Ordenamos las noticias según la opción seleccionada.
+// función para ordenar las noticias según la opción seleccionada.
 function ordenarListado() {
   const orden = $('#orden-noticias').val();
 
@@ -419,11 +334,10 @@ function ordenarListado() {
   pintarListado();
 }
 
-// Generamos las tarjetas del listado.
+// función para generar las tarjetas del listado.
 function pintarListado() {
-  // Eliminamos las tarjetas anteriores para evitar duplicados.
+  
   $('#noticias-grid').empty();
-
   $('#listado-contador').text(noticiasListado.length + ' noticias disponibles');
 
   if (noticiasListado.length === 0) {
@@ -433,7 +347,7 @@ function pintarListado() {
 
   $('#mensaje-listado').text('');
 
-  // Creamos una tarjeta por cada noticia del listado.
+  
   for (let i = 0; i < noticiasListado.length; i++) {
     agregarTarjetaAlGrid(noticiasListado[i], 'col-12 col-md-6 col-lg-4');
   }
